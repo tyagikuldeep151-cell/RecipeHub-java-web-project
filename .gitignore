@@ -1,0 +1,9 @@
+target/
+data/
+work/
+runtime/
+tmp/
+*.class
+.idea/
+.vscode/
+*.iml

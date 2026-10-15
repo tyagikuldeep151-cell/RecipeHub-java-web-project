@@ -1,0 +1,514 @@
+[
+  {
+    "title": "Gongura Pappu",
+    "description": "Tangy Andhra lentils simmered with sorrel leaves, garlic and a fragrant chilli tempering.",
+    "category": "Vegetarian", "prepMinutes": 15, "cookMinutes": 30, "difficulty": "Easy", "imageId": "",
+    "ingredients": "1 cup toor dal\n2 cups gongura leaves\n1 onion, chopped\n3 green chillies\n5 garlic cloves\n1/2 tsp turmeric\n1 tsp mustard seeds\n2 tbsp oil and salt",
+    "instructions": "Pressure-cook dal with turmeric until soft. Saute onion, chillies and garlic; add gongura and cook until wilted and tangy. Stir in dal and simmer for ten minutes. Temper mustard seeds in hot oil and pour over.",
+    "region": "Andhra Pradesh", "dietaryTags": "Vegetarian,Vegan,Gluten-free"
+  },
+  {
+    "title": "Royyala Iguru",
+    "description": "Andhra-style prawns cooked down in a spicy onion, tomato and curry-leaf masala.",
+    "category": "Dinner", "prepMinutes": 20, "cookMinutes": 25, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "500 g cleaned prawns\n2 onions, finely chopped\n2 tomatoes, chopped\n1 tbsp ginger-garlic paste\n1 tsp chilli powder\n1/2 tsp turmeric\n1 sprig curry leaves\n2 tbsp oil and salt",
+    "instructions": "Season prawns with turmeric and salt. Brown onions in oil, add curry leaves, ginger-garlic and tomatoes, then cook to a thick masala. Add chilli powder and prawns; cook gently until opaque and the gravy clings. Serve with rice.",
+    "region": "Andhra Pradesh", "dietaryTags": "Gluten-free"
+  },
+  {
+    "title": "Arunachal Thukpa",
+    "description": "A warming eastern Himalayan noodle soup with vegetables, ginger and a bright chilli broth.",
+    "category": "Dinner", "prepMinutes": 20, "cookMinutes": 25, "difficulty": "Easy", "imageId": "",
+    "ingredients": "200 g wheat noodles\n1 carrot, julienned\n1 cup cabbage, shredded\n1 onion, sliced\n1 tbsp ginger, minced\n1 litre vegetable stock\n2 tbsp soy sauce\nSpring onion, chilli and salt",
+    "instructions": "Boil noodles until just tender and drain. Saute onion and ginger, add carrot and cabbage, then pour in stock and soy sauce. Simmer until vegetables are tender. Add noodles, season and finish with spring onion and chilli.",
+    "region": "Arunachal Pradesh", "dietaryTags": "Vegetarian,Vegan"
+  },
+  {
+    "title": "Khapse",
+    "description": "Crisp, lightly sweet Tibetan-style fried pastries enjoyed during Losar in Arunachal Pradesh.",
+    "category": "Dessert", "prepMinutes": 25, "cookMinutes": 20, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "2 cups all-purpose flour\n3 tbsp sugar\n2 tbsp melted butter\n1 egg\n1/3 cup milk\nPinch of salt\nOil for frying",
+    "instructions": "Mix flour, sugar and salt; rub in butter. Add egg and milk to make a firm dough. Rest for twenty minutes, roll and cut into strips or bows. Fry in medium-hot oil until crisp and golden; cool before serving.",
+    "region": "Arunachal Pradesh", "dietaryTags": "Vegetarian,Contains dairy"
+  },
+  {
+    "title": "Assamese Masor Tenga",
+    "description": "A light, sour Assamese fish curry brightened with tomato, lemon and fresh herbs.",
+    "category": "Dinner", "prepMinutes": 15, "cookMinutes": 25, "difficulty": "Easy", "imageId": "",
+    "ingredients": "500 g rohu steaks\n2 tomatoes, chopped\n1 lemon\n1 tsp panch phoron\n1/2 tsp turmeric\n2 green chillies\n2 tbsp mustard oil\nCoriander and salt",
+    "instructions": "Rub fish with turmeric and salt; sear lightly in mustard oil. Temper panch phoron and chillies, add tomatoes and cook soft. Add water and simmer, then return fish and cook gently. Finish with lemon juice and coriander.",
+    "region": "Assam", "dietaryTags": "Gluten-free"
+  },
+  {
+    "title": "Assamese Pitha",
+    "description": "A traditional rice-flour cake filled with coconut and jaggery, made for Bihu celebrations.",
+    "category": "Dessert", "prepMinutes": 25, "cookMinutes": 20, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "2 cups rice flour\n1 cup grated coconut\n3/4 cup jaggery\n1/4 tsp cardamom\n1 tbsp sesame seeds\nWater and a pinch of salt",
+    "instructions": "Warm coconut, jaggery and cardamom until the jaggery melts; cool the filling. Moisten rice flour with salted water until it holds when pressed. Shape around the filling and roast in a covered pan on low heat until cooked and lightly toasted.",
+    "region": "Assam", "dietaryTags": "Vegetarian,Vegan,Gluten-free"
+  },
+  {
+    "title": "Litti Chokha",
+    "description": "Bihar's roasted sattu-filled wheat balls served with smoky mashed aubergine and tomato.",
+    "category": "Vegetarian", "prepMinutes": 35, "cookMinutes": 35, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "2 cups whole-wheat flour\n1 cup roasted sattu\n1 tsp ajwain\n1 onion, chopped\n2 tbsp mustard oil\n2 tomatoes\n1 large aubergine\nLemon, coriander, pickle and salt",
+    "instructions": "Knead flour with water and salt. Mix sattu with onion, ajwain, mustard oil and lemon. Fill dough balls and roast until cooked through. Char aubergine and tomatoes, peel and mash with mustard oil, chilli and salt. Serve litti with chokha.",
+    "region": "Bihar", "dietaryTags": "Vegetarian,Vegan"
+  },
+  {
+    "title": "Thekua",
+    "description": "A crunchy Bihari festival biscuit scented with jaggery, fennel and ghee.",
+    "category": "Dessert", "prepMinutes": 25, "cookMinutes": 20, "difficulty": "Easy", "imageId": "",
+    "ingredients": "2 cups whole-wheat flour\n3/4 cup grated jaggery\n3 tbsp ghee\n1 tsp fennel seeds\n1/4 cup grated coconut\nWater\nOil for frying",
+    "instructions": "Dissolve jaggery in a little warm water and strain. Rub ghee into flour, add fennel and coconut, then add jaggery syrup to make a firm dough. Press into moulded rounds and fry on medium-low heat until deep golden and crisp.",
+    "region": "Bihar", "dietaryTags": "Vegetarian"
+  },
+  {
+    "title": "Chhattisgarhi Chila",
+    "description": "A savoury rice-and-lentil pancake from Chhattisgarh, crisp at the edges and soft inside.",
+    "category": "Breakfast", "prepMinutes": 15, "cookMinutes": 20, "difficulty": "Easy", "imageId": "",
+    "ingredients": "1 cup rice flour\n1/2 cup besan\n1 onion, finely chopped\n1 green chilli\n1/2 tsp cumin\n2 tbsp coriander\nWater, oil and salt",
+    "instructions": "Whisk rice flour and besan with water into a pourable batter. Stir in onion, chilli, cumin, coriander and salt. Spread a ladleful on an oiled hot tawa and cook both sides until golden. Serve hot with chutney.",
+    "region": "Chhattisgarh", "dietaryTags": "Vegetarian,Vegan,Gluten-free"
+  },
+  {
+    "title": "Chhattisgarhi Faraa",
+    "description": "Steamed rice-flour dumplings tossed with sesame, curry leaves and green chilli.",
+    "category": "Breakfast", "prepMinutes": 25, "cookMinutes": 20, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "2 cups rice flour\n1 cup hot water\n1/2 tsp salt\n1 tsp sesame seeds\n1 green chilli, chopped\n8 curry leaves\n1 tbsp oil\nCoriander",
+    "instructions": "Stir hot salted water into rice flour and knead into a smooth dough. Shape small cylinders or crescents. Steam for twelve minutes. Heat oil, crackle sesame, chilli and curry leaves, then toss with the faraa and coriander.",
+    "region": "Chhattisgarh", "dietaryTags": "Vegetarian,Vegan,Gluten-free"
+  },
+  {
+    "title": "Goan Fish Curry",
+    "description": "Goa's coconut and kokum fish curry, gently spiced with coriander, cumin and red chilli.",
+    "category": "Dinner", "prepMinutes": 20, "cookMinutes": 25, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "500 g firm white fish\n1 cup grated coconut\n6 dried red chillies\n1 tbsp coriander seeds\n1/2 tsp cumin\n4 kokum petals\n1 onion, sliced\nTurmeric, oil and salt",
+    "instructions": "Toast chillies, coriander and cumin, then blend with coconut and water to a smooth paste. Soften onion in oil, add turmeric and the paste, then simmer with kokum. Add fish and cook gently until just done. Serve with steamed rice.",
+    "region": "Goa", "dietaryTags": "Gluten-free"
+  },
+  {
+    "title": "Bebinca",
+    "description": "Goa's rich layered coconut-milk pudding baked one golden layer at a time.",
+    "category": "Dessert", "prepMinutes": 30, "cookMinutes": 75, "difficulty": "Advanced", "imageId": "",
+    "ingredients": "400 ml coconut milk\n10 egg yolks\n250 g sugar\n150 g plain flour\n150 g ghee, melted\n1/4 tsp nutmeg\nPinch of salt",
+    "instructions": "Whisk coconut milk, egg yolks and sugar until smooth. Fold in flour, nutmeg and salt, then strain. Pour a thin layer into a greased ovenproof pan and bake until set and golden. Brush with ghee and repeat layers until batter is used.",
+    "region": "Goa", "dietaryTags": "Vegetarian,Contains dairy"
+  },
+  {
+    "title": "Haryanvi Bajra Khichdi",
+    "description": "A comforting Haryana winter porridge of pearl millet and moong dal, served with yoghurt.",
+    "category": "Vegetarian", "prepMinutes": 20, "cookMinutes": 40, "difficulty": "Easy", "imageId": "",
+    "ingredients": "1 cup cracked bajra\n1/2 cup split moong dal\n1/2 tsp turmeric\n1 tsp cumin\n1 tbsp ghee\n4 cups water\nSalt\nPlain yoghurt to serve",
+    "instructions": "Rinse bajra and dal. Pressure-cook with water, turmeric and salt until soft and creamy, adding water if needed. Heat ghee, crackle cumin and pour over the khichdi. Serve hot with yoghurt and pickle.",
+    "region": "Haryana", "dietaryTags": "Vegetarian,Gluten-free,Contains dairy"
+  },
+  {
+    "title": "Haryanvi Meethe Chawal",
+    "description": "Festive sweet basmati rice perfumed with saffron, cardamom and toasted nuts.",
+    "category": "Dessert", "prepMinutes": 10, "cookMinutes": 25, "difficulty": "Easy", "imageId": "",
+    "ingredients": "1 cup basmati rice\n1/2 cup sugar\n2 tbsp ghee\n4 green cardamom pods\nPinch of saffron\n2 tbsp cashews\n2 tbsp raisins\n2 cups water",
+    "instructions": "Rinse and soak rice for twenty minutes. Fry cashews and raisins in ghee and set aside. Add cardamom and rice to the pan; stir, add water and saffron, then cook until nearly tender. Stir in sugar and cook until glossy; garnish with nuts.",
+    "region": "Haryana", "dietaryTags": "Vegetarian,Gluten-free"
+  },
+  {
+    "title": "Himachali Siddu",
+    "description": "Steamed Himachali wheat buns with a savoury walnut and poppy-seed filling.",
+    "category": "Breakfast", "prepMinutes": 35, "cookMinutes": 25, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "3 cups whole-wheat flour\n1 tsp dry yeast\n1/2 cup walnuts\n2 tbsp poppy seeds\n1 green chilli\n1 tsp coriander seeds\n2 tbsp ghee\nWarm water and salt",
+    "instructions": "Make a soft yeast dough and let it rise until doubled. Grind walnuts, poppy seeds, chilli, coriander and salt coarsely. Divide dough, fill and seal into buns. Steam for twenty minutes and serve warm with ghee.",
+    "region": "Himachal Pradesh", "dietaryTags": "Vegetarian"
+  },
+  {
+    "title": "Himachali Chana Madra",
+    "description": "Chickpeas simmered in a creamy Himachali yoghurt gravy with whole spices.",
+    "category": "Vegetarian", "prepMinutes": 15, "cookMinutes": 35, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "2 cups cooked chickpeas\n1 cup thick yoghurt\n2 cloves\n2 green cardamom\n1/2 tsp cumin\n1/2 tsp turmeric\n1 tbsp ghee\n1 tbsp rice flour\nSalt",
+    "instructions": "Whisk yoghurt with rice flour, turmeric and salt. Warm ghee and bloom cloves, cardamom and cumin. Lower heat and add yoghurt slowly, stirring constantly. Add chickpeas and a splash of water; simmer gently until thick and creamy.",
+    "region": "Himachal Pradesh", "dietaryTags": "Vegetarian,Gluten-free,Contains dairy"
+  },
+  {
+    "title": "Jharkhand Dhuska",
+    "description": "Deep-fried rice and lentil breads from Jharkhand, crisp outside and tender within.",
+    "category": "Breakfast", "prepMinutes": 20, "cookMinutes": 20, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "1 cup rice\n1/2 cup chana dal\n1/4 cup urad dal\n1 green chilli\n1/2 tsp cumin\n1 tbsp coriander\nOil and salt",
+    "instructions": "Soak rice and dals for four hours. Grind with chilli, cumin, coriander and salt to a thick batter. Pour small rounds into hot oil and fry until puffed and golden. Drain and serve with potato curry or chutney.",
+    "region": "Jharkhand", "dietaryTags": "Vegetarian,Vegan,Gluten-free"
+  },
+  {
+    "title": "Jharkhand Chilka Roti",
+    "description": "A thin fermented rice-and-chana-dal flatbread traditionally cooked on an iron griddle.",
+    "category": "Breakfast", "prepMinutes": 15, "cookMinutes": 20, "difficulty": "Easy", "imageId": "",
+    "ingredients": "1 cup rice\n1/2 cup chana dal\n1/2 tsp cumin\n1 green chilli\n2 tbsp chopped coriander\nWater, oil and salt",
+    "instructions": "Soak rice and dal for four hours, then grind with cumin and water into a smooth batter. Ferment overnight. Stir in chilli, coriander and salt. Spread thinly on a hot greased griddle and cook both sides until lightly browned.",
+    "region": "Jharkhand", "dietaryTags": "Vegetarian,Vegan,Gluten-free"
+  },
+  {
+    "title": "Bisi Bele Bath",
+    "description": "Karnataka's one-pot rice, lentil and vegetable dish with a warming homemade spice blend.",
+    "category": "Dinner", "prepMinutes": 25, "cookMinutes": 40, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "1 cup rice\n1/2 cup toor dal\n2 cups mixed vegetables\n2 tbsp bisi bele bath powder\n1 tbsp tamarind\n1/4 cup peanuts\n2 tbsp ghee\nCurry leaves and salt",
+    "instructions": "Cook rice and dal until soft. Simmer vegetables with tamarind water and spice powder until tender. Combine with rice and dal, adjust water and salt, and simmer until thick. Temper mustard seeds, curry leaves and peanuts in ghee.",
+    "region": "Karnataka", "dietaryTags": "Vegetarian,Gluten-free,Contains dairy"
+  },
+  {
+    "title": "Mysore Pak",
+    "description": "Karnataka's celebrated melt-in-the-mouth sweet made from gram flour, ghee and sugar syrup.",
+    "category": "Dessert", "prepMinutes": 10, "cookMinutes": 25, "difficulty": "Advanced", "imageId": "",
+    "ingredients": "1 cup besan\n1 cup ghee\n1 cup sugar\n1/2 cup water\nPinch of cardamom",
+    "instructions": "Sift besan and roast gently in a little ghee until fragrant. Boil sugar and water to a one-string syrup. Stir in besan, then add hot ghee gradually while mixing continuously. When the mixture foams and leaves the pan, pour into a greased tray and cut while warm.",
+    "region": "Karnataka", "dietaryTags": "Vegetarian,Gluten-free,Contains dairy"
+  },
+  {
+    "title": "Bhutte Ka Kees",
+    "description": "A Madhya Pradesh street-food favourite of grated corn cooked with milk and gentle spices.",
+    "category": "Breakfast", "prepMinutes": 15, "cookMinutes": 20, "difficulty": "Easy", "imageId": "",
+    "ingredients": "3 cups grated fresh corn\n1 cup milk\n1 green chilli\n1/2 tsp mustard seeds\n1/2 tsp turmeric\n1 tbsp oil\nLemon, coriander and salt",
+    "instructions": "Heat oil and crackle mustard seeds and chopped chilli. Add grated corn, turmeric and salt; cook while stirring for five minutes. Pour in milk and simmer until creamy and cooked through. Finish with lemon and coriander.",
+    "region": "Madhya Pradesh", "dietaryTags": "Vegetarian,Gluten-free"
+  },
+  {
+    "title": "Dal Bafla",
+    "description": "Malwa's baked wheat dumplings dipped in ghee and served with spiced lentils.",
+    "category": "Dinner", "prepMinutes": 30, "cookMinutes": 55, "difficulty": "Advanced", "imageId": "",
+    "ingredients": "2 cups whole-wheat flour\n1/2 cup semolina\n4 tbsp ghee\n1 cup toor dal\n1 tomato\n1 tsp cumin\n1/2 tsp turmeric\nChilli, coriander and salt",
+    "instructions": "Knead flour, semolina, ghee, salt and water into a firm dough; shape balls. Boil until they float, drain and bake until golden. Cook dal with turmeric, then simmer with tomato and cumin-chilli tempering. Crack bafla, dip in ghee and serve with dal.",
+    "region": "Madhya Pradesh", "dietaryTags": "Vegetarian"
+  },
+  {
+    "title": "Manipuri Eromba",
+    "description": "A fiery Manipuri mash of boiled vegetables, fermented fish and roasted chillies.",
+    "category": "Vegetarian", "prepMinutes": 15, "cookMinutes": 25, "difficulty": "Easy", "imageId": "",
+    "ingredients": "3 potatoes\n2 raw bananas\n1 cup green beans\n2 dried red chillies\n1 small piece ngari (fermented fish)\n1 onion\nSpring onion and salt",
+    "instructions": "Boil potatoes, bananas and beans until soft. Roast chillies and warm ngari briefly in a dry pan. Mash vegetables with chillies and ngari until rustic, then mix in sliced onion and spring onion. Serve with rice.",
+    "region": "Manipur", "dietaryTags": "Gluten-free"
+  },
+  {
+    "title": "Chak-hao Kheer",
+    "description": "A fragrant purple-black rice pudding from Manipur, slowly simmered with milk and cardamom.",
+    "category": "Dessert", "prepMinutes": 10, "cookMinutes": 55, "difficulty": "Easy", "imageId": "",
+    "ingredients": "1/2 cup chak-hao black rice\n1 litre milk\n1/3 cup sugar\n4 green cardamom pods\n2 tbsp chopped nuts\nPinch of salt",
+    "instructions": "Rinse rice and soak for thirty minutes. Simmer milk with rice and cardamom over low heat, stirring often, until rice is tender and the pudding thickens. Add sugar and salt, cook five minutes more and garnish with nuts.",
+    "region": "Manipur", "dietaryTags": "Vegetarian,Gluten-free,Contains dairy"
+  },
+  {
+    "title": "Meghalaya Jadoh",
+    "description": "Khasi red rice cooked with aromatic spices and pork for a deeply savoury one-pot meal.",
+    "category": "Dinner", "prepMinutes": 20, "cookMinutes": 50, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "2 cups red rice\n400 g pork, cubed\n1 onion\n1 inch ginger\n2 cloves\n1 bay leaf\n1 tsp turmeric\n4 cups stock and salt",
+    "instructions": "Brown pork in a heavy pot. Add onion, ginger, cloves, bay leaf and turmeric and cook until fragrant. Stir in rinsed red rice and stock. Cover and cook on low until rice is tender and pork is cooked through; rest before serving.",
+    "region": "Meghalaya", "dietaryTags": "Gluten-free"
+  },
+  {
+    "title": "Meghalaya Pukhlein",
+    "description": "A crisp Khasi rice-flour and jaggery sweet, fried in small golden rounds.",
+    "category": "Dessert", "prepMinutes": 15, "cookMinutes": 20, "difficulty": "Easy", "imageId": "",
+    "ingredients": "2 cups rice flour\n3/4 cup grated jaggery\n1/2 cup warm water\nPinch of salt\nOil for frying",
+    "instructions": "Dissolve jaggery in warm water and strain. Stir into rice flour with salt to make a thick, scoopable batter. Drop spoonfuls into medium-hot oil and fry slowly until crisp and browned. Drain and cool slightly.",
+    "region": "Meghalaya", "dietaryTags": "Vegetarian,Vegan,Gluten-free"
+  },
+  {
+    "title": "Mizoram Bai",
+    "description": "A gentle Mizo stew of seasonal greens, vegetables and a touch of fermented soybean.",
+    "category": "Vegetarian", "prepMinutes": 20, "cookMinutes": 30, "difficulty": "Easy", "imageId": "",
+    "ingredients": "2 cups mustard greens\n1 cup pumpkin, cubed\n1 cup green beans\n1 green chilli\n1 tsp fermented soybean ( bekang )\n3 cups water\nSalt",
+    "instructions": "Bring water to a boil with pumpkin, beans and chilli. Add greens and simmer until vegetables are tender. Stir in a small amount of fermented soybean and salt; cook briefly and serve warm with rice.",
+    "region": "Mizoram", "dietaryTags": "Vegetarian,Vegan,Gluten-free"
+  },
+  {
+    "title": "Mizoram Sawhchiar",
+    "description": "A comforting Mizo rice porridge cooked with chicken, ginger and black pepper.",
+    "category": "Dinner", "prepMinutes": 15, "cookMinutes": 45, "difficulty": "Easy", "imageId": "",
+    "ingredients": "1 cup rice\n300 g chicken, small pieces\n1 tbsp ginger, minced\n1/2 tsp black pepper\n1 small onion\n5 cups water or stock\nSalt and spring onion",
+    "instructions": "Simmer chicken with ginger, onion, pepper, salt and water until nearly tender. Add rinsed rice and cook over low heat, stirring occasionally, until the rice breaks down into a thick porridge. Garnish with spring onion.",
+    "region": "Mizoram", "dietaryTags": "Gluten-free"
+  },
+  {
+    "title": "Naga Smoked Pork with Bamboo Shoot",
+    "description": "Smoky Naga pork simmered with fermented bamboo shoot and whole red chillies.",
+    "category": "Dinner", "prepMinutes": 15, "cookMinutes": 70, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "600 g smoked pork\n1 cup fermented bamboo shoot\n6 dried Naga or bird's-eye chillies\n1 onion\n1 inch ginger\n2 cups water\nSalt",
+    "instructions": "Cut pork into bite-sized pieces and simmer with water until tender. Add bamboo shoot, onion, ginger and chillies. Cook uncovered until the broth reduces and the smoky, sour flavours deepen. Adjust salt and serve with rice.",
+    "region": "Nagaland", "dietaryTags": "Gluten-free"
+  },
+  {
+    "title": "Naga Galho",
+    "description": "A hearty Naga rice, vegetable and smoked-pork porridge finished with fresh greens.",
+    "category": "Dinner", "prepMinutes": 20, "cookMinutes": 55, "difficulty": "Easy", "imageId": "",
+    "ingredients": "1 cup rice\n250 g smoked pork\n1 cup mustard greens\n1 tomato\n1 green chilli\n1 inch ginger\n5 cups water\nSalt",
+    "instructions": "Simmer pork, ginger, tomato and chilli in water until tender. Add rice and cook until soft and porridge-like. Stir in chopped greens for the last few minutes. Season and serve hot.",
+    "region": "Nagaland", "dietaryTags": "Gluten-free"
+  },
+  {
+    "title": "Odisha Dalma",
+    "description": "A temple-style Odia lentil and vegetable stew seasoned with roasted cumin and coconut.",
+    "category": "Vegetarian", "prepMinutes": 20, "cookMinutes": 35, "difficulty": "Easy", "imageId": "",
+    "ingredients": "1 cup toor dal\n2 cups pumpkin, raw papaya and potato\n1/2 tsp turmeric\n1 tsp cumin\n1 dried red chilli\n2 tbsp grated coconut\n1 tbsp ghee\nSalt",
+    "instructions": "Pressure-cook dal with turmeric and vegetables until tender. Dry-roast cumin and chilli, then crush. Stir spice powder and coconut into the dal and simmer five minutes. Finish with ghee and serve with rice.",
+    "region": "Odisha", "dietaryTags": "Vegetarian,Gluten-free,Contains dairy"
+  },
+  {
+    "title": "Chhena Poda",
+    "description": "Odisha's caramelised baked cheese dessert, scented with cardamom and studded with cashews.",
+    "category": "Dessert", "prepMinutes": 20, "cookMinutes": 60, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "500 g fresh chhena or paneer\n1/2 cup sugar\n3 tbsp semolina\n2 tbsp ghee\n1/4 tsp cardamom\n2 tbsp cashews\n2 tbsp raisins",
+    "instructions": "Crumble chhena until smooth and mix with sugar, semolina, ghee, cardamom, cashews and raisins. Press into a ghee-lined tin. Bake at 180 C until the top is deeply caramelised and the centre is set. Cool before slicing.",
+    "region": "Odisha", "dietaryTags": "Vegetarian,Contains dairy"
+  },
+  {
+    "title": "Rajasthani Dal Baati Churma",
+    "description": "A classic Rajasthani platter of baked wheat baati, spiced lentils and sweet crushed churma.",
+    "category": "Vegetarian", "prepMinutes": 35, "cookMinutes": 55, "difficulty": "Advanced", "imageId": "",
+    "ingredients": "2 cups whole-wheat flour\n1/2 cup semolina\n1 cup mixed toor and chana dal\n1 tsp cumin\n1/2 tsp turmeric\n1/2 cup ghee\n1/2 cup jaggery\nCardamom and salt",
+    "instructions": "Knead flour, semolina, salt and water into a firm dough; shape balls and bake until golden. Cook dals with turmeric, then temper with cumin and chilli. Crumble a few baati with jaggery, cardamom and ghee for churma. Serve together with extra ghee.",
+    "region": "Rajasthan", "dietaryTags": "Vegetarian"
+  },
+  {
+    "title": "Rajasthani Gatte Ki Sabzi",
+    "description": "Gram-flour dumplings simmered in a tangy yoghurt curry with traditional Rajasthani spices.",
+    "category": "Vegetarian", "prepMinutes": 25, "cookMinutes": 35, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "1 cup besan\n1/2 tsp ajwain\n1 cup yoghurt\n1 tsp coriander powder\n1/2 tsp turmeric\n1/2 tsp chilli powder\n1 tsp cumin\n2 tbsp oil and salt",
+    "instructions": "Knead besan with ajwain, salt, a little oil and water. Roll into logs, boil until firm, cool and slice. Whisk yoghurt with spices. Temper cumin, lower heat and stir in yoghurt mixture. Add gatte and simmer gently until the curry thickens.",
+    "region": "Rajasthan", "dietaryTags": "Vegetarian,Gluten-free,Contains dairy"
+  },
+  {
+    "title": "Sikkimese Momo",
+    "description": "Steamed Himalayan dumplings filled with seasoned vegetables and served with tomato chilli chutney.",
+    "category": "Dinner", "prepMinutes": 40, "cookMinutes": 15, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "2 cups plain flour\n2 cups finely chopped cabbage\n1 carrot, grated\n2 spring onions\n1 tbsp ginger\n1 tbsp soy sauce\n1 tsp sesame oil\nTomato chilli chutney",
+    "instructions": "Knead flour and water into a smooth dough and rest. Mix vegetables with ginger, soy and sesame oil. Roll small wrappers, add filling and pleat closed. Steam in an oiled basket for twelve minutes and serve with chutney.",
+    "region": "Sikkim", "dietaryTags": "Vegetarian,Vegan"
+  },
+  {
+    "title": "Sikkimese Sel Roti",
+    "description": "A ring-shaped, lightly sweet fermented rice bread enjoyed across Sikkim and the eastern Himalayas.",
+    "category": "Breakfast", "prepMinutes": 20, "cookMinutes": 25, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "2 cups rice\n1/2 cup sugar\n2 tbsp ghee\n1/4 tsp cardamom\n1/2 cup milk\nPinch of salt\nOil for frying",
+    "instructions": "Soak rice for four hours, drain and grind with sugar and milk into a thick batter. Mix in ghee, cardamom and salt; rest for an hour. Pour batter in a ring into medium-hot oil and fry, turning once, until golden.",
+    "region": "Sikkim", "dietaryTags": "Vegetarian,Gluten-free,Contains dairy"
+  },
+  {
+    "title": "Tripuri Mui Borok",
+    "description": "A traditional Tripuri fish-and-vegetable stew with fermented berma and fresh herbs.",
+    "category": "Dinner", "prepMinutes": 20, "cookMinutes": 30, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "300 g dried or fresh fish\n1 cup bamboo shoot\n1 potato\n1 green papaya, cubed\n1 tsp berma (fermented fish)\n2 green chillies\n3 cups water\nFresh coriander",
+    "instructions": "Simmer fish, potato, papaya and bamboo shoot in water until tender. Stir in berma and chillies and cook until the broth is savoury and vegetables are soft. Finish with coriander and serve with rice.",
+    "region": "Tripura", "dietaryTags": "Gluten-free"
+  },
+  {
+    "title": "Tripuri Awan Bangwi",
+    "description": "A fragrant Tripuri rice cake steamed in turmeric leaves with ginger and vegetables.",
+    "category": "Vegetarian", "prepMinutes": 25, "cookMinutes": 45, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "2 cups short-grain rice\n1 cup chopped vegetables\n1 inch ginger, minced\n1 green chilli\n1 tsp sesame oil\nTurmeric leaves or banana leaves\nSalt",
+    "instructions": "Rinse and soak rice for thirty minutes. Mix with vegetables, ginger, chilli, oil and salt. Spoon onto softened leaves, fold into parcels and steam until rice is tender. Let rest briefly before opening.",
+    "region": "Tripura", "dietaryTags": "Vegetarian,Vegan,Gluten-free"
+  },
+  {
+    "title": "Awadhi Galouti Kebab",
+    "description": "Lucknow's delicate minced-lamb kebab flavoured with warming Awadhi spices and raw papaya.",
+    "category": "Dinner", "prepMinutes": 35, "cookMinutes": 20, "difficulty": "Advanced", "imageId": "",
+    "ingredients": "500 g finely minced lamb\n1 tbsp raw papaya paste\n1 tbsp fried onion\n1 tsp garam masala\n1/2 tsp cardamom\n1 tbsp gram flour\n2 tbsp ghee\nMint chutney",
+    "instructions": "Mix lamb with papaya, fried onion, spices, gram flour and salt; rest for one hour. Shape into small flat patties. Shallow-fry gently in ghee until browned and cooked through. Serve with mint chutney and roomali roti.",
+    "region": "Uttar Pradesh", "dietaryTags": "Gluten-free"
+  },
+  {
+    "title": "Banarasi Tamatar Chaat",
+    "description": "A famous Varanasi street snack of spiced tomatoes, potatoes, chutneys and crisp toppings.",
+    "category": "Vegetarian", "prepMinutes": 15, "cookMinutes": 25, "difficulty": "Easy", "imageId": "",
+    "ingredients": "5 ripe tomatoes, chopped\n2 boiled potatoes\n1 tsp cumin\n1/2 tsp black salt\n1 tbsp tamarind chutney\n1 tbsp ghee\nCrisp namak pare\nCoriander and green chilli",
+    "instructions": "Cook tomatoes in ghee until soft and jammy. Add mashed potatoes, cumin, black salt and a splash of water; simmer until saucy. Spoon into bowls and top with tamarind chutney, chilli, coriander and crushed namak pare.",
+    "region": "Uttar Pradesh", "dietaryTags": "Vegetarian,Vegan,Gluten-free"
+  },
+  {
+    "title": "Uttarakhand Kafuli",
+    "description": "A nutritious Garhwali curry of leafy greens thickened gently with rice flour.",
+    "category": "Vegetarian", "prepMinutes": 20, "cookMinutes": 25, "difficulty": "Easy", "imageId": "",
+    "ingredients": "3 cups spinach\n2 cups fenugreek leaves\n1 green chilli\n1 tbsp rice flour\n1/2 tsp cumin\n1/4 tsp turmeric\n1 tbsp ghee\nSalt",
+    "instructions": "Blanch greens and chilli, then blend coarsely. Heat ghee and crackle cumin; add greens and turmeric. Whisk rice flour with water and stir in. Simmer until smooth and thick, then serve with steamed rice.",
+    "region": "Uttarakhand", "dietaryTags": "Vegetarian,Gluten-free,Contains dairy"
+  },
+  {
+    "title": "Uttarakhand Bal Mithai",
+    "description": "A Kumaoni fudge made from slow-caramelised khoya and coated with tiny sugar pearls.",
+    "category": "Dessert", "prepMinutes": 15, "cookMinutes": 45, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "500 g khoya\n3/4 cup sugar\n2 tbsp ghee\n1/2 tsp cardamom\n1/2 cup sugar-coated fennel or small sugar pearls",
+    "instructions": "Cook khoya in ghee over low heat, stirring until it darkens to a rich brown. Add sugar and cardamom and continue cooking until the mixture leaves the pan. Press into a greased tray, cool slightly, cut into cubes and coat with sugar pearls.",
+    "region": "Uttarakhand", "dietaryTags": "Vegetarian,Gluten-free,Contains dairy"
+  },
+  {
+    "title": "Andaman Island Fish Curry",
+    "description": "A coastal Andaman curry of local fish, coconut milk, tamarind and green chilli.",
+    "category": "Dinner", "prepMinutes": 20, "cookMinutes": 25, "difficulty": "Easy", "imageId": "",
+    "ingredients": "500 g reef fish steaks\n1 cup coconut milk\n1 onion\n1 tomato\n1 tsp turmeric\n1 tbsp tamarind pulp\n2 green chillies\nCurry leaves, oil and salt",
+    "instructions": "Season fish with turmeric and salt. Soften onion in oil, add tomato, chilli and curry leaves, then cook down. Stir in tamarind and coconut milk with a little water. Add fish and simmer gently until just cooked.",
+    "region": "Andaman and Nicobar Islands", "dietaryTags": "Gluten-free"
+  },
+  {
+    "title": "Andaman Coconut Prawn Curry",
+    "description": "Juicy prawns simmered with island coconut, turmeric and a squeeze of lime.",
+    "category": "Dinner", "prepMinutes": 15, "cookMinutes": 20, "difficulty": "Easy", "imageId": "",
+    "ingredients": "500 g prawns\n1 cup coconut milk\n1 onion, sliced\n1 tsp turmeric\n1 green chilli\n1/2 tsp mustard seeds\n1 lime\nCurry leaves, oil and salt",
+    "instructions": "Temper mustard seeds and curry leaves in oil. Add onion, chilli and turmeric; cook until soft. Add coconut milk and simmer briefly. Add prawns and cook until pink and tender. Finish with lime and serve with rice.",
+    "region": "Andaman and Nicobar Islands", "dietaryTags": "Gluten-free"
+  },
+  {
+    "title": "Chandigarh Chole Bhature",
+    "description": "A Punjabi-style Chandigarh favourite of spiced chickpeas with puffed fried breads.",
+    "category": "Dinner", "prepMinutes": 30, "cookMinutes": 55, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "2 cups chickpeas, soaked\n2 onions\n2 tomatoes\n2 tbsp chole masala\n2 cups plain flour\n1/2 cup yoghurt\n1 tsp baking powder\nOil, ginger and salt",
+    "instructions": "Pressure-cook chickpeas until tender. Brown onions, add tomato and chole masala, then simmer with chickpeas until thick. Knead flour, yoghurt, baking powder and salt into a soft dough; rest, roll into rounds and deep-fry until puffed. Serve together.",
+    "region": "Chandigarh", "dietaryTags": "Vegetarian"
+  },
+  {
+    "title": "Amritsari Kulcha",
+    "description": "Crisp tandoor-style Punjabi flatbread stuffed with spiced potato and topped with herbs.",
+    "category": "Breakfast", "prepMinutes": 35, "cookMinutes": 25, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "2 cups plain flour\n1/2 cup yoghurt\n1 tsp baking powder\n3 potatoes, boiled\n1 green chilli\n1/2 tsp amchur\nCoriander, butter and salt",
+    "instructions": "Knead flour, yoghurt, baking powder, salt and water into a soft dough; rest. Mash potatoes with chilli, amchur and coriander. Fill dough balls, roll gently and cook on a hot tawa or in a very hot oven until blistered. Brush with butter.",
+    "region": "Chandigarh", "dietaryTags": "Vegetarian,Contains dairy"
+  },
+  {
+    "title": "Dadra Nagar Haveli Ubadiyu",
+    "description": "A rustic tribal Gujarati winter pot of root vegetables, beans and green masala.",
+    "category": "Vegetarian", "prepMinutes": 30, "cookMinutes": 55, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "2 sweet potatoes\n2 potatoes\n1 cup purple yam\n1 cup green beans\n1/2 cup surti papdi\n1 cup coriander and garlic paste\n1 tbsp sesame oil\nSalt and lemon",
+    "instructions": "Toss peeled vegetables and beans with coriander-garlic paste, sesame oil and salt. Layer in a heavy pot with a splash of water. Cover tightly and cook over low heat until the roots are tender, turning gently once. Finish with lemon.",
+    "region": "Dadra and Nagar Haveli and Daman and Diu", "dietaryTags": "Vegetarian,Vegan,Gluten-free"
+  },
+  {
+    "title": "Daman Prawn Curry",
+    "description": "A Daman coastal curry balancing coconut, tamarind and the heat of red chillies.",
+    "category": "Dinner", "prepMinutes": 20, "cookMinutes": 25, "difficulty": "Easy", "imageId": "",
+    "ingredients": "500 g prawns\n1 cup grated coconut\n5 dried red chillies\n1 tbsp coriander seeds\n1 tbsp tamarind pulp\n1 onion\n1/2 tsp turmeric\nOil and salt",
+    "instructions": "Grind coconut, chillies and coriander with water into a smooth paste. Brown onion in oil, add turmeric and the paste, and cook until fragrant. Stir in tamarind and water; simmer. Add prawns and cook until just opaque.",
+    "region": "Dadra and Nagar Haveli and Daman and Diu", "dietaryTags": "Gluten-free"
+  },
+  {
+    "title": "Delhi Daulat Ki Chaat",
+    "description": "A delicate winter street dessert of airy milk foam, saffron and pistachio from Old Delhi.",
+    "category": "Dessert", "prepMinutes": 35, "cookMinutes": 0, "difficulty": "Advanced", "imageId": "",
+    "ingredients": "1 litre full-fat milk\n1/2 cup cream\n3 tbsp sugar\nPinch of saffron\n1/4 tsp cardamom\n2 tbsp pistachios\nSilver leaf, optional",
+    "instructions": "Chill milk and cream well. Whisk in a wide bowl until a thick foam forms, repeatedly lifting off the foam and chilling it. Continue until most liquid is separated. Layer the delicate foam with saffron sugar and cardamom; top with pistachios and serve immediately.",
+    "region": "Delhi", "dietaryTags": "Vegetarian,Gluten-free,Contains dairy"
+  },
+  {
+    "title": "Delhi Papdi Chaat",
+    "description": "Crisp papdi layered with potato, chickpeas, yoghurt, chutneys and a shower of sev.",
+    "category": "Vegetarian", "prepMinutes": 20, "cookMinutes": 0, "difficulty": "Easy", "imageId": "",
+    "ingredients": "20 papdi\n1 cup boiled chickpeas\n2 potatoes, boiled\n1 cup yoghurt\n3 tbsp tamarind chutney\n2 tbsp green chutney\n1 tsp chaat masala\nSev and coriander",
+    "instructions": "Arrange papdi on a serving plate and top with diced potato and chickpeas. Spoon over whisked yoghurt, tamarind chutney and green chutney. Sprinkle chaat masala, sev and coriander. Serve immediately while crisp.",
+    "region": "Delhi", "dietaryTags": "Vegetarian"
+  },
+  {
+    "title": "Kashmiri Rogan Josh",
+    "description": "A slow-cooked Kashmiri lamb curry scented with fennel, dry ginger and Kashmiri chilli.",
+    "category": "Dinner", "prepMinutes": 20, "cookMinutes": 90, "difficulty": "Advanced", "imageId": "",
+    "ingredients": "750 g lamb\n1 cup yoghurt\n2 tsp Kashmiri chilli powder\n1 tsp fennel powder\n1/2 tsp dry ginger powder\n3 green cardamom\n1 black cardamom\nMustard oil, asafoetida and salt",
+    "instructions": "Brown lamb in mustard oil in batches. Whisk yoghurt with chilli, fennel, ginger and salt. Add whole cardamom and a pinch of asafoetida to the pot, then stir in yoghurt mixture gradually. Add water, cover and braise gently until lamb is tender and oil rises.",
+    "region": "Jammu and Kashmir", "dietaryTags": "Gluten-free,Contains dairy"
+  },
+  {
+    "title": "Kashmiri Modur Pulao",
+    "description": "Saffron-scented Kashmiri sweet rice with dried fruit, nuts and whole spices.",
+    "category": "Dessert", "prepMinutes": 15, "cookMinutes": 30, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "1 cup basmati rice\n1/4 tsp saffron\n3 tbsp ghee\n1/4 cup sugar\n2 tbsp almonds\n2 tbsp raisins\n4 cloves\n4 green cardamom\n2 cups water",
+    "instructions": "Soak rice and saffron separately. Fry almonds and raisins in ghee and set aside. Bloom cloves and cardamom, add drained rice and stir gently. Add saffron water and measured water; cook covered until nearly done. Fold in sugar and nuts and steam five minutes.",
+    "region": "Jammu and Kashmir", "dietaryTags": "Vegetarian,Gluten-free"
+  },
+  {
+    "title": "Ladakhi Skyu",
+    "description": "A hearty Ladakhi one-pot stew of hand-shaped wheat pasta, root vegetables and broth.",
+    "category": "Dinner", "prepMinutes": 35, "cookMinutes": 45, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "2 cups whole-wheat flour\n2 potatoes, cubed\n2 carrots, cubed\n1 onion\n1 tbsp ginger\n1 litre vegetable or meat stock\n1 tsp cumin\nSalt and coriander",
+    "instructions": "Knead flour with water and salt into a firm dough. Pinch off small pieces and press into thumb-shaped pasta. Simmer onion, ginger, potatoes and carrots in stock until nearly tender. Add skyu pieces and cook until they float and are soft. Garnish with coriander.",
+    "region": "Ladakh", "dietaryTags": "Vegetarian,Vegan"
+  },
+  {
+    "title": "Ladakhi Chhutagi",
+    "description": "Ladakhi bow-tie pasta simmered with vegetables in a warming, nourishing broth.",
+    "category": "Dinner", "prepMinutes": 35, "cookMinutes": 40, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "2 cups wheat flour\n1 onion\n1 carrot\n1 potato\n1 cup spinach\n1 litre stock\n1 tsp cumin\nSalt and black pepper",
+    "instructions": "Knead flour with water and salt into a firm dough. Roll thin, cut small squares and pinch two corners to make bow ties. Simmer vegetables and cumin in stock until nearly tender. Add pasta and cook until soft; season with pepper.",
+    "region": "Ladakh", "dietaryTags": "Vegetarian,Vegan"
+  },
+  {
+    "title": "Lakshadweep Mas Min",
+    "description": "A Maldivian-influenced island tuna curry with coconut, curry leaves and green chilli.",
+    "category": "Dinner", "prepMinutes": 20, "cookMinutes": 25, "difficulty": "Easy", "imageId": "",
+    "ingredients": "400 g tuna, cubed\n1 cup grated coconut\n1 onion\n2 green chillies\n1/2 tsp turmeric\n1 sprig curry leaves\n1 lime\nOil and salt",
+    "instructions": "Grind coconut with chilli and a little water. Soften onion and curry leaves in oil; add turmeric and tuna and stir briefly. Add coconut paste and water, then simmer gently until tuna is cooked. Finish with lime and serve with rice.",
+    "region": "Lakshadweep", "dietaryTags": "Gluten-free"
+  },
+  {
+    "title": "Lakshadweep Kilanji",
+    "description": "Thin island rice crepes served with a sweet coconut and jaggery sauce.",
+    "category": "Breakfast", "prepMinutes": 15, "cookMinutes": 20, "difficulty": "Easy", "imageId": "",
+    "ingredients": "1 cup rice flour\n1 egg\n1 cup thin coconut milk\nPinch of salt\n1/2 cup grated coconut\n1/3 cup jaggery\nCardamom",
+    "instructions": "Whisk rice flour, egg, coconut milk and salt into a thin batter. Cook very thin crepes on a lightly oiled pan. Warm coconut, jaggery and cardamom until syrupy. Fold crepes and serve with the coconut sauce.",
+    "region": "Lakshadweep", "dietaryTags": "Vegetarian,Gluten-free"
+  },
+  {
+    "title": "Puducherry Fish Curry",
+    "description": "A coastal Puducherry fish curry combining tamarind, curry leaves and fresh coconut.",
+    "category": "Dinner", "prepMinutes": 20, "cookMinutes": 25, "difficulty": "Easy", "imageId": "",
+    "ingredients": "500 g firm fish\n1 onion\n1 tomato\n1 tbsp tamarind pulp\n1/2 cup grated coconut\n1 tsp coriander powder\n1/2 tsp turmeric\nCurry leaves, oil and salt",
+    "instructions": "Grind coconut with coriander and water. Temper curry leaves in oil, add onion and tomato and cook soft. Stir in turmeric, tamarind and coconut paste with water; simmer ten minutes. Add fish and cook gently until flaky.",
+    "region": "Puducherry", "dietaryTags": "Gluten-free"
+  },
+  {
+    "title": "Puducherry Kuzhi Paniyaram",
+    "description": "Crisp-edged, soft-centred rice-and-lentil dumplings cooked in a paniyaram pan.",
+    "category": "Breakfast", "prepMinutes": 15, "cookMinutes": 20, "difficulty": "Easy", "imageId": "",
+    "ingredients": "2 cups fermented idli batter\n1 small onion, chopped\n1 green chilli\n1/2 tsp mustard seeds\n8 curry leaves\n2 tbsp coriander\nOil and salt",
+    "instructions": "Temper mustard seeds, curry leaves, onion and chilli in a little oil; cool and stir into idli batter with coriander. Grease paniyaram moulds, fill each cavity and cook covered until bottoms are golden. Turn and cook the other side.",
+    "region": "Puducherry", "dietaryTags": "Vegetarian,Vegan,Gluten-free"
+  },
+  {
+    "title": "Chhattisgarhi Ropa Bhaji",
+    "description": "A homestyle Chhattisgarhi leafy-green preparation, lightly spiced and cooked until tender.",
+    "category": "Vegetarian", "prepMinutes": 15, "cookMinutes": 20, "difficulty": "Easy", "imageId": "",
+    "ingredients": "500 g fresh leafy greens\n1 small onion, chopped\n4 garlic cloves, crushed\n1 green chilli\n1/2 tsp mustard seeds\n1/4 tsp turmeric\n1 tbsp oil\nSalt",
+    "instructions": "Wash and finely chop the greens. Heat oil and crackle mustard seeds; add onion, garlic and chilli and cook until soft. Stir in turmeric and greens with a splash of water. Cover and cook until tender, then season with salt and serve with rice.",
+    "region": "Chhattisgarh", "dietaryTags": "Vegetarian,Vegan,Gluten-free"
+  },
+  {
+    "title": "Punjabi Malai Kofta",
+    "description": "Soft paneer and potato dumplings served in a creamy tomato-cashew gravy.",
+    "category": "Vegetarian", "prepMinutes": 35, "cookMinutes": 35, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "200 g paneer, grated\n2 potatoes, boiled and mashed\n2 tbsp cornflour\n2 tbsp chopped cashews\n3 tomatoes, pureed\n1 onion, chopped\n1/2 cup cream\n1 tsp garam masala\n1 tbsp ginger-garlic paste\nOil, salt and coriander",
+    "instructions": "Combine paneer, potato, cornflour and salt; shape into small kofta balls and fry until golden. Saute onion and ginger-garlic, add tomato puree and cook until thick. Stir in cashew paste, cream and garam masala with a little water. Simmer briefly and add the kofta just before serving.",
+    "region": "Punjab", "dietaryTags": "Vegetarian,Contains dairy"
+  },
+  {
+    "title": "Kerala Puttu",
+    "description": "Steamed rice-flour cylinders layered with fresh coconut, a classic Kerala breakfast.",
+    "category": "Breakfast", "prepMinutes": 15, "cookMinutes": 20, "difficulty": "Easy", "imageId": "",
+    "ingredients": "2 cups roasted rice flour\n1 cup grated coconut\n1/2 tsp salt\nAbout 3/4 cup water",
+    "instructions": "Mix salt into the rice flour. Sprinkle in water gradually and rub until the flour is moist and crumbly, not doughy. Layer rice flour and grated coconut in a puttu steamer. Steam for eight to ten minutes until cooked through and serve warm.",
+    "region": "Kerala", "dietaryTags": "Vegetarian,Vegan,Gluten-free"
+  },
+  {
+    "title": "Hyderabadi Haleem",
+    "description": "A slow-cooked Hyderabadi stew of meat, wheat and lentils, finished with fried onions and herbs.",
+    "category": "Dinner", "prepMinutes": 30, "cookMinutes": 180, "difficulty": "Advanced", "imageId": "",
+    "ingredients": "500 g boneless lamb\n1/2 cup broken wheat, soaked\n1/4 cup chana dal\n1/4 cup urad dal\n1 onion, sliced\n1 tbsp ginger-garlic paste\n1 tsp garam masala\n1/2 tsp turmeric\n4 cups stock or water\nGhee, mint, coriander, lemon and salt",
+    "instructions": "Cook the soaked wheat and lentils until very soft. Brown onion in ghee, add lamb, ginger-garlic, spices and stock, then cover and simmer until the meat is tender. Shred the lamb and combine it with the grains. Mash or blend to a thick, cohesive texture, simmer gently and finish with fried onion, herbs and lemon.",
+    "region": "Telangana", "dietaryTags": "Contains dairy"
+  },
+  {
+    "title": "Punjabi Dal Makhani",
+    "description": "Black lentils and kidney beans simmered slowly with tomato, butter and cream.",
+    "category": "Vegetarian", "prepMinutes": 15, "cookMinutes": 120, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "1 cup whole black urad dal, soaked\n1/4 cup kidney beans, soaked\n1 onion, finely chopped\n2 tomatoes, pureed\n1 tbsp ginger-garlic paste\n1 tsp cumin\n1/2 tsp chilli powder\n2 tbsp butter\n1/4 cup cream\nWater and salt",
+    "instructions": "Pressure-cook the drained lentils and beans in fresh water until very soft. Heat butter and cumin in a pan; add onion and cook until golden. Stir in ginger-garlic, tomato and chilli powder and cook until thick. Add the cooked lentils and some cooking liquid, then simmer gently until creamy. Finish with cream and salt.",
+    "region": "Punjab", "dietaryTags": "Vegetarian,Gluten-free,Contains dairy"
+  },
+  {
+    "title": "Butter Chicken",
+    "description": "Tandoori-style chicken pieces simmered in a mildly spiced tomato, butter and cream sauce.",
+    "category": "Dinner", "prepMinutes": 30, "cookMinutes": 35, "difficulty": "Intermediate", "imageId": "",
+    "ingredients": "600 g boneless chicken\n1/2 cup yoghurt\n1 tbsp lemon juice\n1 tsp Kashmiri chilli powder\n1 tbsp ginger-garlic paste\n3 tomatoes, pureed\n2 tbsp butter\n1/4 cup cream\n1 tsp garam masala\nKasuri methi and salt",
+    "instructions": "Marinate chicken with yoghurt, lemon, chilli and half the ginger-garlic for at least thirty minutes. Grill or sear until browned and cooked through. Melt butter, cook the remaining ginger-garlic and tomato puree until thick, then add garam masala. Stir in chicken and a splash of water and simmer until tender. Finish with cream and crushed kasuri methi.",
+    "region": "Punjab", "dietaryTags": "Contains dairy"
+  }
+]
