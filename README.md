@@ -17,7 +17,7 @@ RecipeHub is a Java Servlet + JDBC web application for discovering, sharing, rat
 
 | Web rubric area | Evidence in this project |
 |---|---|
-| Code Quality & Testing (10) | Java 17-targeted WAR; servlet/service/DAO separation; HikariCP; 28 automated unit and H2 integration tests covering password migration, CSRF, servlet authorization, input validation, rollback integrity, and concurrent registration/reviews. |
+| Code Quality & Testing (10) | Java 17-targeted WAR; servlet/service/DAO separation; HikariCP; 31 automated unit and H2 integration tests covering password migration, CSRF, servlet authorization, input validation, transaction integrity, and concurrent registration/reviews. |
 | Teamwork & Collaboration (5) | Four team members are listed above. Record each person's actual work through their own GitHub commits or reviewed pull requests; do not claim individual contributions that are not verifiable in the repository. |
 | Innovation / Extra Effort (2) | English/Hindi interface, curated recipe images with source credit, role-separated moderation, asynchronous bounded activity logging, and reproducible Tomcat deployment scripts. |
 

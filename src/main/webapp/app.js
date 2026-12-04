@@ -37,7 +37,7 @@ const languageText = {
     descriptionLabel: 'Short description', ingredientsLabel: 'Ingredients', instructionsLabel: 'Instructions',
     submitForReview: 'Submit for review', userSignIn: 'USER SIGN-IN',
     emailLabel: 'Email', passwordLabel: 'Password', namePlaceholder: 'Your name',
-    recipeTitlePlaceholder: 'e.g. Sunday lemon cake', regionPlaceholder: 'e.g. Kerala, Italy, or your hometown',
+    recipeTitlePlaceholder: 'e.g. Sunday family recipe', regionPlaceholder: 'e.g. Kerala, Italy, or your hometown',
     descriptionPlaceholder: 'What makes this recipe special?', ingredientsPlaceholder: 'One ingredient per line',
     instructionsPlaceholder: 'Tell us how to make it', languageHint: 'Choose language',
     passwordPlaceholder: 'At least 8 characters',

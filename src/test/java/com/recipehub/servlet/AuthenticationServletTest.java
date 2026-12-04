@@ -66,6 +66,21 @@ class AuthenticationServletTest {
   }
 
   @Test
+  void rejectsLoginPasswordsLongerThanTheSupportedLimit() throws Exception {
+    AuthServlet servlet = new AuthServlet();
+    UserDAO users = mock(UserDAO.class);
+    setField(servlet, "users", users);
+    HttpServletRequest request = request(
+      "{\"email\":\"cook@example.test\",\"password\":\"" + "x".repeat(129) + "\",\"action\":\"login\"}");
+    HttpServletResponse response = response();
+
+    servlet.doPost(request, response);
+
+    verify(response).setStatus(HttpServletResponse.SC_BAD_REQUEST);
+    verify(users, never()).authenticate(anyString(), anyString());
+  }
+
+  @Test
   void adminEndpointRejectsUnauthenticatedRequests() throws Exception {
     AdminServlet servlet = new AdminServlet();
     UserDAO users = mock(UserDAO.class);

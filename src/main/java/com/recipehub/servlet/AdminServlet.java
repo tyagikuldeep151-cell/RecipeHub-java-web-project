@@ -298,7 +298,10 @@ public class AdminServlet extends HttpServlet {
         return;
       }
       long recipeId = Long.parseLong(path.substring(1));
-      dao.moderate(recipeId, status);
+      if (!dao.moderate(recipeId, status)) {
+        res.sendError(HttpServletResponse.SC_NOT_FOUND, "Recipe no longer exists");
+        return;
+      }
       logActivity(req, status.toLowerCase() + " recipe " + recipeId);
       res.setStatus(HttpServletResponse.SC_NO_CONTENT);
     } catch (IllegalArgumentException e) {

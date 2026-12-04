@@ -16,30 +16,30 @@
 - [x] Architecture and ER documentation.
 - [x] Regenerate the final presentation PDF from the updated presentation content so the new concurrency feature appears in the submitted deck.
 - [x] Team Insidious details recorded in the README and final presentation.
-- [x] Build completed successfully with Java 17 and Maven compiler release 17.
+- [x] Build completed successfully on JDK 21.0.12 with Maven compiler release 17.
 - [x] Live local deployment smoke checks passed after configuring `RECIPEHUB_ADMIN_PASSWORD`; demo credentials are no longer used.
 
 ## Before portal submission
 
-1. Java compatibility is satisfied through Java 17 with Maven compiler release 17.
-2. `mvn clean verify` passes locally with Java 17 and targets Java 17. Repeat deployment testing with a deployment-specific admin secret before submission.
+1. Java compatibility is satisfied through the Java 17+ runtime requirement and Maven compiler release 17.
+2. `mvn clean verify` passes locally on JDK 21.0.12 and targets Java 17. Repeat deployment testing with a deployment-specific admin secret before submission.
 3. Confirm all final-review changes are committed and pushed to the public repository; local H2 databases, backups and secrets must remain excluded.
 4. The exact public GitHub URL is included in the README and regenerated presentation.
 5. To evidence Teamwork & Collaboration, have each collaborator complete and submit a real, scoped change from their own GitHub account; review and merge the PRs, then add a truthful contribution summary.
-6. Rerun the complete live user/admin workflow after the asynchronous activity-log change, including recipe submission, review, moderation, account/settings changes and checking that the admin activity feed receives the resulting entries. Isolated deployment smoke checks passed, but this full workflow remains outstanding.
+6. The final WAR passed an isolated Tomcat end-to-end check using temporary H2: user registration, recipe submission/history, admin sign-in/moderation/dashboard, and review submission/listing. Before portal submission, verify the asynchronous admin activity feed and full account/settings workflow on the persistent deployment.
 7. Submit the regenerated presentation PDF and public repository URL through the student portal.
 
 ## Verification status in this workspace
 
 - `pom.xml` is configured with `<maven.compiler.release>17</maven.compiler.release>`.
-- `mvn clean verify` passes with 28 tests, 0 failures and 0 errors; the build targets Java 17-compatible bytecode.
-- The latest built WAR has not been redeployed to the existing Tomcat instance after the final test changes; deployment requires a separately configured administrator secret.
-- Open the final PDF in a PDF viewer and check each slide before portal upload.
+- `mvn clean verify` passes with 31 tests, 0 failures and 0 errors; the build targets Java 17-compatible bytecode.
+- The final WAR passed an isolated Tomcat end-to-end check using disposable H2. The latest WAR is also deployed to the persistent local Tomcat; the homepage and recipes API return HTTP 200, and the unwanted image-less recipe has been removed.
+- The regenerated 8-slide PDF has been visually reviewed in the browser; all slides render without visible clipping or overflow.
 - The deployment-path failure found during this audit is fixed: `DatabaseConnection` accepts `-Drecipehub.db`, and the launcher uses a project-local Tomcat base plus `data\recipehub`.
 
 ## Review 2 rubric check
 
-- Code Quality & Testing: the latest clean verification passes 28 tests, including CSRF issue/accept/reject, recipe/review authorization and validation, admin role checks and mutation access control, credential migration, transaction rollback and concurrent JDBC flows.
+- Code Quality & Testing: the latest clean verification passes 31 tests, including CSRF issue/accept/reject, recipe/review authorization and validation, admin role checks and mutation access control, credential migration, transaction rollback and concurrent JDBC flows.
 - Teamwork & Collaboration: team identities are present, but individual contribution evidence must come from actual collaborator-authored commits or reviewed pull requests.
 - Innovation / Extra Effort: bilingual discovery, source-attributed recipe imagery, moderated contributions, asynchronous activity logging and repeatable deployment scripts.
 - This is a Java web project; use the web-based Review 2 rubric.

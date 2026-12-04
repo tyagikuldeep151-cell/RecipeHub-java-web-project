@@ -149,12 +149,12 @@ public class RecipeDAO {
     }
   }
 
-  public void moderate(long id, String status) throws SQLException {
+  public boolean moderate(long id, String status) throws SQLException {
     try (Connection connection = DatabaseConnection.open();
          PreparedStatement statement = connection.prepareStatement("UPDATE recipes SET status=? WHERE id=?")) {
       statement.setString(1, status);
       statement.setLong(2, id);
-      statement.executeUpdate();
+      return statement.executeUpdate() > 0;
     }
   }
 }

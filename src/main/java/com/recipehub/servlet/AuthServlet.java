@@ -140,7 +140,7 @@ public class AuthServlet extends HttpServlet {
         }
         user = Optional.of(users.register(name, email, password));
       } else {
-        if (email.isBlank() || password.isBlank()) {
+        if (email.isBlank() || password.isBlank() || password.length() > 128) {
           writeError(res, HttpServletResponse.SC_BAD_REQUEST, "Email and password are required.");
           return;
         }

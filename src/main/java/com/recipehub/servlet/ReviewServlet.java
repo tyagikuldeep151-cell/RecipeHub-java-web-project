@@ -134,6 +134,8 @@ public class ReviewServlet extends HttpServlet {
       res.setStatus(HttpServletResponse.SC_CREATED);
       res.setContentType("application/json");
       json.writeValue(res.getWriter(), Map.of("message", "Review saved"));
+    } catch (IllegalArgumentException e) {
+      writeError(res, HttpServletResponse.SC_NOT_FOUND, e.getMessage());
     } catch (SQLException e) {
       getServletContext().log("Unable to save recipe review", e);
       writeError(res, HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Unable to save your review");

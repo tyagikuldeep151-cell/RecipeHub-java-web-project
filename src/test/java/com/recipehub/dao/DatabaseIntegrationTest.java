@@ -18,6 +18,7 @@ import java.util.concurrent.Future;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -178,6 +179,49 @@ class DatabaseIntegrationTest {
       }
       users.delete(author.id());
     }
+  }
+
+  @Test
+  void reviewsCanOnlyBeSavedForApprovedRecipes() throws Exception {
+    User author = users.create("Pending Author", "pending-author-" + UUID.randomUUID() + "@example.test",
+      "test-password-long", Role.USER);
+    long recipeId;
+    try (Connection connection = DatabaseConnection.open();
+         PreparedStatement recipe = connection.prepareStatement(
+           "INSERT INTO recipes(author_id,title,description,category,prep_minutes,cook_minutes," +
+           "difficulty,ingredients,instructions,status) VALUES(?,?,?,?,?,?,?,?,?,'PENDING')",
+           Statement.RETURN_GENERATED_KEYS)) {
+      recipe.setLong(1, author.id());
+      recipe.setString(2, "Pending review recipe");
+      recipe.setString(3, "This recipe is awaiting moderation");
+      recipe.setString(4, "Dinner");
+      recipe.setInt(5, 5);
+      recipe.setInt(6, 10);
+      recipe.setString(7, "Easy");
+      recipe.setString(8, "Ingredient");
+      recipe.setString(9, "Method");
+      recipe.executeUpdate();
+      try (ResultSet keys = recipe.getGeneratedKeys()) {
+        keys.next();
+        recipeId = keys.getLong(1);
+      }
+    }
+
+    ReviewDAO reviews = new ReviewDAO();
+    try {
+      assertThrows(IllegalArgumentException.class,
+        () -> reviews.save(recipeId, author.id(), 5, "Not approved yet"));
+      assertThrows(IllegalArgumentException.class,
+        () -> reviews.save(Long.MAX_VALUE, author.id(), 5, "Missing recipe"));
+      assertEquals(0, count("SELECT COUNT(*) FROM reviews WHERE recipe_id=" + recipeId));
+    } finally {
+      users.delete(author.id());
+    }
+  }
+
+  @Test
+  void moderationReportsWhenRecipeDoesNotExist() throws Exception {
+    assertFalse(new RecipeDAO().moderate(Long.MAX_VALUE, "APPROVED"));
   }
 
   @Test
