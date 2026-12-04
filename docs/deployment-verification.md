@@ -69,7 +69,7 @@ The script does not create or guess certificates. Provision a certificate matchi
 
 ## Latest verification evidence
 
-- `mvn clean verify`: **21 tests passed, 0 failures, 0 errors**. The build targets Java 17 bytecode.
+- `mvn clean verify`: **28 tests passed, 0 failures, 0 errors**. The build targets Java 17 bytecode.
 - Test coverage includes password hashing and rejection of plaintext authentication; transactional legacy credential migration; rejection of public demo accounts; servlet login/session rotation and admin role enforcement; CSRF issue/accept/reject behavior; unique-email registration under concurrency; and account-delete rollback integrity.
 - An isolated Tomcat 10.1.61 deployment using a temporary in-memory H2 database and a randomly generated, process-local admin secret returned HTTP 200 for the homepage, API client asset, recipes endpoint, admin login, and protected admin endpoint. A login request without CSRF returned HTTP 403. Tomcat then shut down without a JDBC-driver leak warning.
 - The isolated smoke-test credential and database were not persisted in the repository or the project's development database.

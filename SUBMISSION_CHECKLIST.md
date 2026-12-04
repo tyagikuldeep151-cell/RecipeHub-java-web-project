@@ -22,8 +22,8 @@
 ## Before portal submission
 
 1. Java compatibility is satisfied through Java 21 with Maven compiler release 17.
-2. `mvn clean verify` passes locally with Java 25 and targets Java 17. Repeat deployment testing with a deployment-specific admin secret before submission.
-3. Confirm the final-review changes are committed and pushed to the public repository. The repository exists, but the local working tree contains uncommitted changes; do not publish local H2 databases, backups or secrets.
+2. `mvn clean verify` passes locally with Java 21 and targets Java 17. Repeat deployment testing with a deployment-specific admin secret before submission.
+3. Confirm all final-review changes are committed and pushed to the public repository; local H2 databases, backups and secrets must remain excluded.
 4. The exact public GitHub URL is included in the README and regenerated presentation.
 5. To evidence Teamwork & Collaboration, have each collaborator complete and submit a real, scoped change from their own GitHub account; review and merge the PRs, then add a truthful contribution summary.
 6. Rerun the complete live user/admin workflow after the asynchronous activity-log change, including recipe submission, review, moderation, account/settings changes and checking that the admin activity feed receives the resulting entries. Isolated deployment smoke checks passed, but this full workflow remains outstanding.
@@ -32,14 +32,14 @@
 ## Verification status in this workspace
 
 - `pom.xml` is configured with `<maven.compiler.release>17</maven.compiler.release>`.
-- `mvn clean verify` passes with 21 tests, 0 failures and 0 errors; the build targets Java 17-compatible bytecode.
-- The current security changes have not yet been deployed to the existing Tomcat instance; deployment requires a separately configured administrator secret.
+- `mvn clean verify` passes with 28 tests, 0 failures and 0 errors; the build targets Java 17-compatible bytecode.
+- The latest built WAR has not been redeployed to the existing Tomcat instance after the final test changes; deployment requires a separately configured administrator secret.
 - Open the final PDF in a PDF viewer and check each slide before portal upload.
 - The deployment-path failure found during this audit is fixed: `DatabaseConnection` accepts `-Drecipehub.db`, and the launcher uses a project-local Tomcat base plus `data\recipehub`.
 
 ## Review 2 rubric check
 
-- Code Quality & Testing: the latest clean verification passes 21 tests, including CSRF issue/accept/reject, servlet role checks, credential migration, transaction rollback and concurrent JDBC flows.
+- Code Quality & Testing: the latest clean verification passes 28 tests, including CSRF issue/accept/reject, recipe/review authorization and validation, admin role checks and mutation access control, credential migration, transaction rollback and concurrent JDBC flows.
 - Teamwork & Collaboration: team identities are present, but individual contribution evidence must come from actual collaborator-authored commits or reviewed pull requests.
 - Innovation / Extra Effort: bilingual discovery, source-attributed recipe imagery, moderated contributions, asynchronous activity logging and repeatable deployment scripts.
 - This is a Java web project; use the web-based Review 2 rubric.

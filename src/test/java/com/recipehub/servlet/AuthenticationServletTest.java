@@ -68,7 +68,8 @@ class AuthenticationServletTest {
   @Test
   void adminEndpointRejectsUnauthenticatedRequests() throws Exception {
     AdminServlet servlet = new AdminServlet();
-    setField(servlet, "users", mock(UserDAO.class));
+    UserDAO users = mock(UserDAO.class);
+    setField(servlet, "users", users);
     HttpServletRequest request = mock(HttpServletRequest.class);
     HttpServletResponse response = response();
     when(request.getSession(false)).thenReturn(null);
@@ -77,6 +78,26 @@ class AuthenticationServletTest {
 
     verify(response).sendError(HttpServletResponse.SC_FORBIDDEN,
       "Sign in with an admin account to continue");
+    verify(users, never()).findById(anyLong());
+  }
+
+  @Test
+  void adminEndpointRejectsAUserRoleSessionBeforeDatabaseLookup() throws Exception {
+    AdminServlet servlet = new AdminServlet();
+    UserDAO users = mock(UserDAO.class);
+    setField(servlet, "users", users);
+    HttpSession session = mock(HttpSession.class);
+    when(session.getAttribute("userId")).thenReturn(42L);
+    when(session.getAttribute("role")).thenReturn("USER");
+    HttpServletRequest request = mock(HttpServletRequest.class);
+    HttpServletResponse response = response();
+    when(request.getSession(false)).thenReturn(session);
+
+    servlet.doGet(request, response);
+
+    verify(response).sendError(HttpServletResponse.SC_FORBIDDEN,
+      "Sign in with an admin account to continue");
+    verify(users, never()).findById(anyLong());
   }
 
   @Test
