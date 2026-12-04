@@ -6,38 +6,40 @@
 - [x] User discovery, sharing, profile-ready flow, rating/review API and recipe history data model.
 - [x] Admin console with pending recipe review, account CRUD/role management, registration settings, rating statistics and activity log.
 - [x] Core Java thread requirement covered by asynchronous activity-log processing with a bounded `ExecutorService`, explicit `Runnable` work items, worker `Thread`s and clean shutdown.
-- [x] JDBC/H2 schema, foreign keys, rating constraint, prepared statements and seed accounts.
+- [x] JDBC/H2 schema, foreign keys, rating constraint, prepared statements and randomized catalog-owner credentials.
 - [x] Responsive UI with English/Hindi switching, search, category/region/country/dietary filters, image-backed recipe cards, mobile navigation, modal forms and toast feedback.
-- [x] User review history and deletion, PBKDF2 password hashing and legacy-password upgrade path.
-- [x] README with setup, requirements, structure and demo accounts.
+- [x] User review history and deletion, PBKDF2 password hashing, transactional migration of legacy plaintext credentials, and no plaintext authentication fallback.
+- [x] README with setup, requirements, secret provisioning, reproducible build/test instructions and deployment configuration.
+- [x] Session-bound CSRF validation for state-changing API requests and secure session-cookie attributes.
+- [x] HikariCP JDBC pooling with environment-based H2 credentials and pool sizing.
+- [x] Servlet authorization, CSRF, credential migration, transaction rollback and concurrent registration tests.
 - [x] Architecture and ER documentation.
 - [x] Regenerate the final presentation PDF from the updated presentation content so the new concurrency feature appears in the submitted deck.
 - [x] Team Insidious details recorded in the README and final presentation.
 - [x] Build completed successfully with Java 21 and Maven compiler release 17.
-- [x] Running website manually verified at `http://localhost:8080/recipehub/`: user login, recipe submission, reviews, admin moderation, account management and registration settings work.
-- [x] Fresh deployment smoke check: rebuilt WAR started on Tomcat 10.1.61 with the project-local writable H2 path; `/recipehub/`, `/admin.html`, `/api/auth`, `/api/recipes`, user login/session and admin dashboard returned successfully.
+- [x] Live local deployment smoke checks passed after configuring `RECIPEHUB_ADMIN_PASSWORD`; demo credentials are no longer used.
 
 ## Before portal submission
 
 1. Java compatibility is satisfied through Java 21 with Maven compiler release 17.
-2. Build and manual website verification are complete. Repeat deployment testing only if the target submission environment differs from the tested Tomcat instance.
-3. Create a public GitHub repository and push this folder.
-4. Add the exact accessible GitHub URL to the README and presentation.
-5. Rerun the complete live user/admin workflow once after the asynchronous activity-log change, including recipe submission, review, moderation, account/settings changes and checking that the admin activity feed receives the resulting entries. The fresh smoke check is complete, but this full post-change workflow remains the final local verification item.
-6. Submit the regenerated presentation PDF and repository URL through the student portal.
+2. `mvn clean verify` passes locally with Java 25 and targets Java 17. Repeat deployment testing with a deployment-specific admin secret before submission.
+3. Confirm the final-review changes are committed and pushed to the public repository. The repository exists, but the local working tree contains uncommitted changes; do not publish local H2 databases, backups or secrets.
+4. The exact public GitHub URL is included in the README and regenerated presentation.
+5. To evidence Teamwork & Collaboration, have each collaborator complete and submit a real, scoped change from their own GitHub account; review and merge the PRs, then add a truthful contribution summary.
+6. Rerun the complete live user/admin workflow after the asynchronous activity-log change, including recipe submission, review, moderation, account/settings changes and checking that the admin activity feed receives the resulting entries. Isolated deployment smoke checks passed, but this full workflow remains outstanding.
+7. Submit the regenerated presentation PDF and public repository URL through the student portal.
 
 ## Verification status in this workspace
 
 - `pom.xml` is configured with `<maven.compiler.release>17</maven.compiler.release>`.
-- The build completed successfully under Java 21 and produced Java 17-compatible bytecode.
-- Manual verification completed at `http://localhost:8080/recipehub/` for the main user and admin workflows.
-- Poppler is not installed on the current host, so rasterized slide-by-slide visual inspection remains pending.
+- `mvn clean verify` passes with 21 tests, 0 failures and 0 errors; the build targets Java 17-compatible bytecode.
+- The current security changes have not yet been deployed to the existing Tomcat instance; deployment requires a separately configured administrator secret.
+- Open the final PDF in a PDF viewer and check each slide before portal upload.
 - The deployment-path failure found during this audit is fixed: `DatabaseConnection` accepts `-Drecipehub.db`, and the launcher uses a project-local Tomcat base plus `data\recipehub`.
 
-## Java Web-Based rubric check
+## Review 2 rubric check
 
-- Solution design: covered by role journeys, responsive information architecture, ER documentation and documented request flow.
-- Core Java: covered by records, enum roles, generics, validation, custom exceptions, try-with-resources, servlet inheritance, listener interface implementation, layered separation and asynchronous activity logging with `ExecutorService`, `Runnable` and managed worker threads.
-- JDBC: covered by H2 bootstrap, schema constraints, prepared statements, aggregate ratings and moderation updates.
-- Servlets and web integration: covered by JSON GET/POST/PATCH endpoints, session/role enforcement and browser `fetch()` integration.
-- GUI rubric: not applicable because the project is browser-based, not Swing or JavaFX.
+- Code Quality & Testing: the latest clean verification passes 21 tests, including CSRF issue/accept/reject, servlet role checks, credential migration, transaction rollback and concurrent JDBC flows.
+- Teamwork & Collaboration: team identities are present, but individual contribution evidence must come from actual collaborator-authored commits or reviewed pull requests.
+- Innovation / Extra Effort: bilingual discovery, source-attributed recipe imagery, moderated contributions, asynchronous activity logging and repeatable deployment scripts.
+- This is a Java web project; use the web-based Review 2 rubric.

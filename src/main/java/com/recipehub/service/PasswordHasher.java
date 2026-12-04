@@ -27,8 +27,7 @@ public final class PasswordHasher {
   public static boolean matches(String password, String stored) {
     if (stored == null || password == null) return false;
     if (!stored.startsWith("pbkdf2$")) {
-      return MessageDigest.isEqual(password.getBytes(java.nio.charset.StandardCharsets.UTF_8),
-        stored.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+      return false;
     }
     try {
       String[] parts = stored.split("\\$", -1);

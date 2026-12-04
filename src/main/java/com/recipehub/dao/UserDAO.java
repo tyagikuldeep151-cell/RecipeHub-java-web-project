@@ -22,23 +22,8 @@ public class UserDAO {
         if (!result.next() || !PasswordHasher.matches(password, result.getString("password_hash"))) {
           return Optional.empty();
         }
-        long id = result.getLong("id");
-        User user = map(result);
-        String passwordHash = result.getString("password_hash");
-        if (!passwordHash.startsWith("pbkdf2$")) {
-          upgradeLegacyPassword(connection, id, PasswordHasher.hash(password));
-        }
-        return Optional.of(user);
+        return Optional.of(map(result));
       }
-    }
-  }
-
-  private void upgradeLegacyPassword(Connection connection, long userId, String passwordHash) throws SQLException {
-    try (PreparedStatement statement = connection.prepareStatement(
-        "UPDATE users SET password_hash=? WHERE id=?")) {
-      statement.setString(1, passwordHash);
-      statement.setLong(2, userId);
-      statement.executeUpdate();
     }
   }
 

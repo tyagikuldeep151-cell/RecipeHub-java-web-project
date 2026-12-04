@@ -6,7 +6,7 @@
   <title>RecipeHub — Cook something memorable</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261015-5">
+  <link rel="stylesheet" href="styles.css?v=20261118-1">
 </head>
 <body>
   <aside class="sidebar">
@@ -200,7 +200,7 @@
       <p id="auth-error" class="auth-error hidden" role="alert"></p>
       <form id="login-form">
         <label id="signup-name-wrap" class="hidden"><span data-i18n="nameLabel">Name</span><input name="name" maxlength="80" autocomplete="name" data-i18n-placeholder="namePlaceholder" placeholder="Your name"></label>
-        <label><span data-i18n="emailLabel">Email</span><input name="email" type="email" required autocomplete="username" placeholder="demo@recipehub.dev"></label>
+        <label><span data-i18n="emailLabel">Email</span><input name="email" type="email" required autocomplete="username"></label>
         <label><span data-i18n="passwordLabel">Password</span><input name="password" type="password" required minlength="8" autocomplete="current-password" data-i18n-placeholder="passwordPlaceholder" placeholder="At least 8 characters"></label>
         <button class="button coral-btn" id="auth-submit" type="submit">Sign in <span>→</span></button>
       </form>
@@ -212,12 +212,14 @@
       </form>
       <button id="account-mode-toggle" class="filter" type="button">Create an account</button>
       <button id="logout" class="filter hidden" type="button">Sign out</button>
-      <p class="muted account-hint" id="account-hint">Demo: demo@recipehub.dev / password</p>
+      <p class="muted account-hint" id="account-hint">Sign in with your account, or create one to share recipes.</p>
       <a class="admin-link modal-admin-link" href="admin.html" data-i18n="adminSignIn">Admin sign-in →</a>
     </div>
   </div>
   <div class="modal hidden" id="recipe-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title"><div class="modal-card" id="detail-content"></div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261015-5"></script>
+  <script src="api-client.js?v=20261118-1"></script>
+  <script src="dish-gallery.js?v=20261118-2"></script>
+  <script src="app.js?v=20261118-1"></script>
 </body>
 </html>

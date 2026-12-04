@@ -1,9 +1,12 @@
 target/
 data/
 work/
+backups/
 runtime/
 tmp/
 *.class
+*.mv.db
+*.trace.db
 .idea/
 .vscode/
 *.iml

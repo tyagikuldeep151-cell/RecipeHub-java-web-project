@@ -2,24 +2,29 @@ package com.recipehub.dao;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.recipehub.service.PasswordHasher;
+import com.zaxxer.hikari.HikariDataSource;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
+import java.security.SecureRandom;
 import java.sql.Connection;
+import java.sql.Driver;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 public final class DatabaseConnection {
-  private static final String URL = "jdbc:h2:" + databasePath()
-      + ";DB_CLOSE_DELAY=-1;MODE=PostgreSQL";
+  private static final String URL = "jdbc:h2:" + databasePath() + ";MODE=PostgreSQL";
+  private static final HikariDataSource DATA_SOURCE = DatabaseConfiguration.createDataSource(URL);
+  private static final SecureRandom RANDOM = new SecureRandom();
   private static final Set<String> REGIONAL_CATALOG_TITLES = Set.of(
     "Gongura Pappu", "Arunachal Thukpa", "Khapse", "Assamese Masor Tenga",
     "Litti Chokha", "Thekua", "Goan Fish Curry", "Bebinca", "Haryanvi Meethe Chawal",
@@ -73,37 +78,45 @@ public final class DatabaseConnection {
   }
 
   public static Connection open() throws SQLException {
-    return DriverManager.getConnection(URL, "sa", "");
+    return DATA_SOURCE.getConnection();
   }
 
   public static void shutdown() throws SQLException {
-    try (Connection connection = open();
-         Statement statement = connection.createStatement()) {
-      statement.execute("SHUTDOWN");
+    try {
+      DATA_SOURCE.close();
+    } finally {
+      deregisterApplicationDrivers();
     }
   }
 
+  private static void deregisterApplicationDrivers() throws SQLException {
+    var drivers = DriverManager.getDrivers();
+    while (drivers.hasMoreElements()) {
+      Driver driver = drivers.nextElement();
+      if (driver.getClass().getClassLoader() == DatabaseConnection.class.getClassLoader()) {
+        DriverManager.deregisterDriver(driver);
+      }
+    }
+  }
+
+  private static String setting(String property, String environment, String fallback) {
+    String value = System.getProperty(property);
+    if (value == null || value.isBlank()) value = System.getenv(environment);
+    return value == null ? fallback : value;
+  }
+
   private static void init() throws Exception {
-    try (Connection connection = open();
-         Statement statement = connection.createStatement();
-         InputStream input = DatabaseConnection.class.getResourceAsStream("/schema.sql")) {
-      if (input == null) {
-        throw new IllegalStateException("Database schema resource was not found");
-      }
-      for (String sql : new String(input.readAllBytes(), StandardCharsets.UTF_8).split(";")) {
-        if (!sql.isBlank()) {
-          statement.execute(sql);
-        }
-      }
+    try (Connection connection = open()) {
+      DatabaseSchemaInitializer.initialize(connection);
+      LegacyCredentialMigration.migrate(connection);
       seed(connection);
     }
   }
 
   private static void seed(Connection connection) throws SQLException, IOException {
-    long demoUserId = ensureUser(connection, "Aarav Mehta", "demo@recipehub.dev", "USER",
-      "Curious cook exploring regional Indian food.");
-    ensureUser(connection, "RecipeHub Admin", "admin@recipehub.dev", "ADMIN",
-      "Keeping the kitchen kind and creative.");
+    long demoUserId = ensureUser(connection, "RecipeHub Kitchen", "catalog@recipehub.invalid", "USER",
+      "Sharing a curated collection of recipes.", randomPassword());
+    bootstrapAdmin(connection);
 
     try (PreparedStatement removeLegacySeed = connection.prepareStatement(
         "DELETE FROM recipes WHERE author_id=? AND title='Golden Garlic Butter Pasta'")) {
@@ -224,7 +237,8 @@ public final class DatabaseConnection {
     };
   }
 
-  private static long ensureUser(Connection connection, String name, String email, String role, String bio)
+  private static long ensureUser(
+      Connection connection, String name, String email, String role, String bio, String password)
       throws SQLException {
     try (PreparedStatement select = connection.prepareStatement("SELECT id FROM users WHERE email=?")) {
       select.setString(1, email);
@@ -239,7 +253,7 @@ public final class DatabaseConnection {
         Statement.RETURN_GENERATED_KEYS)) {
       insert.setString(1, name);
       insert.setString(2, email);
-      insert.setString(3, "password");
+      insert.setString(3, PasswordHasher.hash(password));
       insert.setString(4, role);
       insert.setString(5, bio);
       insert.executeUpdate();
@@ -249,7 +263,32 @@ public final class DatabaseConnection {
         }
       }
     }
-    throw new SQLException("Could not create the RecipeHub demo account");
+    throw new SQLException("Could not create the RecipeHub catalog owner account");
+  }
+
+  private static void bootstrapAdmin(Connection connection) throws SQLException {
+    String password = setting("recipehub.admin.password", "RECIPEHUB_ADMIN_PASSWORD", null);
+    if (password == null || password.isBlank()
+        || Boolean.getBoolean("recipehub.admin.bootstrap.disabled")) return;
+    if (password.length() < 16 || password.length() > 128) {
+      throw new IllegalStateException("RECIPEHUB_ADMIN_PASSWORD must be between 16 and 128 characters.");
+    }
+    if (LegacyCredentialMigration.settingExists(connection, "admin_password_initialized")) return;
+
+    ensureUser(connection, "RecipeHub Administrator", "admin@recipehub.dev", "ADMIN",
+      "RecipeHub platform administrator.", password);
+    try (PreparedStatement update = connection.prepareStatement(
+        "UPDATE users SET password_hash=?,role='ADMIN' WHERE LOWER(email)='admin@recipehub.dev'")) {
+      update.setString(1, PasswordHasher.hash(password));
+      update.executeUpdate();
+    }
+    LegacyCredentialMigration.setSetting(connection, "admin_password_initialized", "complete");
+  }
+
+  private static String randomPassword() {
+    byte[] bytes = new byte[32];
+    RANDOM.nextBytes(bytes);
+    return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
   }
 
   private record DishImage(String imageUrl, String imageSource) {}

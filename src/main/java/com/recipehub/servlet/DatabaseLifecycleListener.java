@@ -5,6 +5,7 @@ import com.recipehub.service.ActivityLogService;
 import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 import jakarta.servlet.annotation.WebListener;
+import jakarta.servlet.SessionCookieConfig;
 import java.sql.Connection;
 import java.sql.SQLException;
 
@@ -12,6 +13,10 @@ import java.sql.SQLException;
 public final class DatabaseLifecycleListener implements ServletContextListener {
   @Override
   public void contextInitialized(ServletContextEvent event) {
+    SessionCookieConfig cookie = event.getServletContext().getSessionCookieConfig();
+    cookie.setHttpOnly(true);
+    cookie.setSecure(Boolean.parseBoolean(System.getProperty("recipehub.cookie.secure", "true")));
+    cookie.setAttribute("SameSite", "Lax");
     try (Connection ignored = DatabaseConnection.open()) {
       event.getServletContext().setAttribute(
         ActivityLogService.CONTEXT_ATTRIBUTE, new ActivityLogService());

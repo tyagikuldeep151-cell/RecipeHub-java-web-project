@@ -18,9 +18,8 @@ class PasswordHasherTest {
   }
 
   @Test
-  void verifiesLegacyDemoPasswordsAndRejectsMalformedHashes() {
-    assertTrue(PasswordHasher.matches("password", "password"));
-    assertFalse(PasswordHasher.matches("wrong", "password"));
+  void rejectsPlaintextPasswordsAndMalformedHashes() {
+    assertFalse(PasswordHasher.matches("password", "password"));
     assertFalse(PasswordHasher.matches("password", "pbkdf2$bad$salt$hash"));
   }
 }

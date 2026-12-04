@@ -148,7 +148,7 @@ public class AuthServlet extends HttpServlet {
       }
       if (user.isEmpty()) {
         writeError(res, HttpServletResponse.SC_UNAUTHORIZED,
-          "Invalid email or password. Demo accounts use the password \"password\".");
+          "Invalid email or password.");
         return;
       }
       String requiredRole = "admin".equals(portal) ? "ADMIN" : "USER";
@@ -163,6 +163,7 @@ public class AuthServlet extends HttpServlet {
       req.changeSessionId();
       session.setAttribute("userId", user.get().id());
       session.setAttribute("role", user.get().role().name());
+      res.setHeader(CsrfFilter.HEADER_NAME, CsrfFilter.rotate(session));
       res.setContentType("application/json");
       json.writeValue(res.getWriter(), Map.of(
         "user", user.get(),

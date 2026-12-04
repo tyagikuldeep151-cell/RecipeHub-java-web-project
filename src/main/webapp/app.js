@@ -4,6 +4,7 @@ const accountModal = document.querySelector('#account');
 const detailModal = document.querySelector('#recipe-detail');
 const savedKey = 'recipehub.savedRecipes';
 const languageKey = 'recipehub.language';
+const api = window.recipeHubApi;
 const languageText = {
   en: {
     kitchenOnline: 'YOUR KITCHEN, ONLINE', discover: 'Discover', saved: 'Saved recipes',
@@ -86,7 +87,7 @@ const languageText = {
     registrationTitle: 'Join the RecipeHub community.',
     registrationMessage: 'Create a free account to share recipes and review dishes.',
     registrationHint: 'Use a valid email and a password of at least 8 characters.',
-    demoHint: 'Demo user: demo@recipehub.dev / password',
+    accountHint: 'Sign in with your account, or create one to share recipes.',
     createAccountButton: 'Create account', alreadyAccount: 'Already have an account? Sign in',
     signInFailed: 'Sign-in failed', registrationFailed: 'Account creation failed',
     invalidRecipe: 'That recipe is no longer available. Refresh the list and try again.',
@@ -174,7 +175,7 @@ const languageText = {
     registrationTitle: 'RecipeHub समुदाय से जुड़ें।',
     registrationMessage: 'रेसिपी साझा करने और व्यंजनों की समीक्षा करने के लिए मुफ्त खाता बनाएँ।',
     registrationHint: 'मान्य ईमेल और कम से कम 8 अक्षरों का पासवर्ड दर्ज करें।',
-    demoHint: 'डेमो यूज़र: demo@recipehub.dev / password',
+    accountHint: 'अपने खाते से साइन इन करें या रेसिपी साझा करने के लिए नया खाता बनाएँ।',
     createAccountButton: 'खाता बनाएँ', alreadyAccount: 'पहले से खाता है? साइन इन करें',
     signInFailed: 'साइन इन विफल', registrationFailed: 'खाता नहीं बन सका',
     invalidRecipe: 'यह व्यंजन अब उपलब्ध नहीं है। सूची रीफ़्रेश करके फिर कोशिश करें।',
@@ -219,6 +220,12 @@ let pendingRecipeTitle = null;
 let pendingRecipeDraft = null;
 let imageGalleryToken = 0;
 let userReviews = [];
+window.RecipeHubDishGalleryToken = imageGalleryToken;
+
+function invalidateDishGallery() {
+  imageGalleryToken++;
+  window.RecipeHubDishGalleryToken = imageGalleryToken;
+}
 
 function t(key) {
   return languageText[currentLanguage][key] || languageText.en[key] || key;
@@ -637,107 +644,11 @@ function buildDetailedInstructions(recipe) {
   return [t('prepStep'), ...methodSteps, ...tips, t('finishStep')];
 }
 
-function setDishGallerySlide(gallery, index) {
-  const images = gallery.images;
-  if (!images.length) return;
-  gallery.index = (index + images.length) % images.length;
-  const image = images[gallery.index];
-  const frame = gallery.element.querySelector('.dish-gallery-frame');
-  const photo = frame.querySelector('img');
-  const credit = gallery.element.querySelector('.dish-gallery-credit');
-  photo.src = image.url;
-  photo.alt = `${gallery.title} — ${image.label}`;
-  credit.href = image.source;
-  credit.textContent = `Photo ${gallery.index + 1} of ${images.length} · ${image.source.includes('wikimedia.org') ? 'Wikimedia Commons' : 'Photo source'}`;
-  frame.querySelector('.dish-gallery-caption').textContent = image.label;
-  frame.querySelector('.dish-gallery-count').textContent = `${gallery.index + 1} / ${images.length}`;
-  gallery.element.querySelectorAll('[data-gallery-direction]').forEach(button => {
-    button.classList.toggle('hidden', images.length < 2);
-  });
-  gallery.element.querySelector('.dish-gallery-dots').innerHTML = images.map((_, dotIndex) =>
-    `<button class="dish-gallery-dot${dotIndex === gallery.index ? ' active' : ''}" type="button" data-gallery-index="${dotIndex}" aria-label="Show image ${dotIndex + 1}"></button>`
-  ).join('');
-}
-
-async function loadDishGallery(recipe, detail) {
-  const token = ++imageGalleryToken;
-  const frame = detail.querySelector('.dish-gallery-frame');
-  const status = detail.querySelector('.dish-gallery-status');
-  if (!frame || !status) return;
-  const gallery = {
-    element: detail,
-    title: recipe.title,
-    index: 0,
-    images: []
-  };
-  const firstImage = /^https:\/\//i.test(recipe.imageUrl || '') ? recipe.imageUrl : '';
-  if (firstImage) {
-    gallery.images.push({
-      url: firstImage,
-      source: /^https:\/\/commons\.wikimedia\.org\//i.test(recipe.imageSource || '')
-        ? recipe.imageSource
-        : firstImage,
-      label: recipe.title
-    });
-  }
-  setDishGallerySlide(gallery, 0);
-  const updateButtons = (direction, amount) => {
-    const button = detail.querySelector(`[data-gallery-direction="${direction}"]`);
-    button?.addEventListener('click', () => setDishGallerySlide(gallery, gallery.index + amount));
-  };
-  updateButtons('previous', -1);
-  updateButtons('next', 1);
-  detail.querySelector('.dish-gallery-dots')?.addEventListener('click', event => {
-    const dot = event.target.closest('[data-gallery-index]');
-    if (dot) setDishGallerySlide(gallery, Number(dot.dataset.galleryIndex));
-  });
-  status.textContent = 'Finding more photos of this dish…';
-  try {
-    const params = new URLSearchParams({
-      action: 'query',
-      generator: 'search',
-      gsrsearch: `filetype:bitmap "${recipe.title}"`,
-      gsrnamespace: '6',
-      gsrlimit: '8',
-      prop: 'imageinfo',
-      iiprop: 'url',
-      iiurlwidth: '1200',
-      format: 'json',
-      origin: '*'
-    });
-    const response = await fetch(`https://commons.wikimedia.org/w/api.php?${params}`);
-    if (!response.ok) throw new Error(`Wikimedia Commons returned HTTP ${response.status}`);
-    const result = await response.json();
-    if (token !== imageGalleryToken || !detailModal.contains(detail)) return;
-    const pages = Object.values(result.query?.pages || {});
-    const titleWords = recipe.title.toLowerCase().split(/\W+/).filter(word => word.length > 3);
-    for (const page of pages) {
-      const info = page.imageinfo?.[0];
-      const pageTitle = String(page.title || '').replace(/^File:/i, '').replace(/[_-]/g, ' ').toLowerCase();
-      const matchingWords = titleWords.filter(word => pageTitle.includes(word));
-      if (!info?.thumburl || (titleWords.length && matchingWords.length === 0)) continue;
-      if (gallery.images.some(image => image.url === info.thumburl || image.url === info.url)) continue;
-      gallery.images.push({
-        url: info.thumburl,
-        source: `https://commons.wikimedia.org/wiki/${encodeURIComponent(page.title.replace(/ /g, '_'))}`,
-        label: page.title.replace(/^File:/i, '').replace(/\.[^.]+$/, '').replace(/[_-]/g, ' ')
-      });
-    }
-    if (!gallery.images.length) {
-      status.textContent = 'No verified photos are available for this dish yet.';
-      frame.classList.add('hidden');
-      return;
-    }
-    frame.classList.remove('hidden');
-    setDishGallerySlide(gallery, 0);
-    status.textContent = gallery.images.length > 1
-      ? `${gallery.images.length} photos · use the arrows or dots to browse`
-      : 'Only one verified photo is available for this dish right now.';
-  } catch (error) {
-    if (token !== imageGalleryToken) return;
-    console.error('Unable to load additional Wikimedia Commons dish photos.', error);
-    status.textContent = `Could not load additional photos: ${error.message}`;
-  }
+function loadDishGallery(recipe, detail) {
+  imageGalleryToken++;
+  window.RecipeHubDishGalleryToken = imageGalleryToken;
+  window.RecipeHubDishGallery.load(recipe, detail, detailModal,
+    () => window.RecipeHubDishGalleryToken);
 }
 
 function recipeDescription(value) {
@@ -767,37 +678,6 @@ function toast(message) {
   toast.timer = setTimeout(() => element.classList.remove('show'), 3500);
 }
 
-async function api(path, options = {}) {
-  const response = await fetch(`api/${path}`, {
-    credentials: 'same-origin',
-    ...options,
-    headers: { ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...options.headers }
-  });
-  if (response.status === 204) return null;
-  const responseText = await response.text();
-  let payload = null;
-  try {
-    payload = responseText ? JSON.parse(responseText) : null;
-  } catch {
-    payload = null;
-  }
-  if (!response.ok) {
-    const message = payload?.error || (response.status === 401
-      ? 'Please sign in to continue.'
-      : response.status === 403
-        ? 'Sign in with an admin account to continue.'
-        : response.status === 409
-          ? 'An account with that email already exists.'
-          : response.status === 422
-            ? 'Check the required fields and try again.'
-            : `Request failed (${response.status}).`);
-    const error = new Error(message);
-    error.status = response.status;
-    throw error;
-  }
-  return payload;
-}
-
 function setAuthMode(mode) {
   authMode = mode;
   const registering = mode === 'register';
@@ -819,7 +699,7 @@ function setAuthMode(mode) {
     : t('accountMessage');
   document.querySelector('#account-hint').textContent = registering
     ? t('registrationHint')
-    : t('demoHint');
+    : t('accountHint');
   document.querySelector('#login-form [name="password"]').autocomplete = registering
     ? 'new-password'
     : 'current-password';
@@ -1117,7 +997,7 @@ async function openRecipe(id) {
     toast(t('invalidRecipe'));
     return;
   }
-  imageGalleryToken++;
+  invalidateDishGallery();
   selectedRecipeId = id;
   const ingredients = String(recipe.ingredients || '').split(/\r?\n/).filter(Boolean);
   const instructions = buildDetailedInstructions(recipe);
@@ -1199,21 +1079,21 @@ document.addEventListener('click', event => {
     const closingModal = close.closest('.modal');
     closingModal.classList.add('hidden');
     if (closingModal === accountModal) pendingRecipeTitle = null;
-    if (closingModal === detailModal) imageGalleryToken++;
+    if (closingModal === detailModal) invalidateDishGallery();
   }
 });
 document.querySelectorAll('.modal').forEach(element => element.addEventListener('click', event => {
   if (event.target === element) {
     element.classList.add('hidden');
     if (element === accountModal) pendingRecipeTitle = null;
-    if (element === detailModal) imageGalleryToken++;
+    if (element === detailModal) invalidateDishGallery();
   }
 }));
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
     if (!accountModal.classList.contains('hidden')) pendingRecipeTitle = null;
     document.querySelectorAll('.modal').forEach(element => element.classList.add('hidden'));
-    imageGalleryToken++;
+    invalidateDishGallery();
   }
   if (event.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
     event.preventDefault();
