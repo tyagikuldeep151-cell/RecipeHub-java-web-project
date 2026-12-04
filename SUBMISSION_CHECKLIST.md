@@ -16,13 +16,13 @@
 - [x] Architecture and ER documentation.
 - [x] Regenerate the final presentation PDF from the updated presentation content so the new concurrency feature appears in the submitted deck.
 - [x] Team Insidious details recorded in the README and final presentation.
-- [x] Build completed successfully with Java 21 and Maven compiler release 17.
+- [x] Build completed successfully with Java 17 and Maven compiler release 17.
 - [x] Live local deployment smoke checks passed after configuring `RECIPEHUB_ADMIN_PASSWORD`; demo credentials are no longer used.
 
 ## Before portal submission
 
-1. Java compatibility is satisfied through Java 21 with Maven compiler release 17.
-2. `mvn clean verify` passes locally with Java 21 and targets Java 17. Repeat deployment testing with a deployment-specific admin secret before submission.
+1. Java compatibility is satisfied through Java 17 with Maven compiler release 17.
+2. `mvn clean verify` passes locally with Java 17 and targets Java 17. Repeat deployment testing with a deployment-specific admin secret before submission.
 3. Confirm all final-review changes are committed and pushed to the public repository; local H2 databases, backups and secrets must remain excluded.
 4. The exact public GitHub URL is included in the README and regenerated presentation.
 5. To evidence Teamwork & Collaboration, have each collaborator complete and submit a real, scoped change from their own GitHub account; review and merge the PRs, then add a truthful contribution summary.
