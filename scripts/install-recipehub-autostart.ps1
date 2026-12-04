@@ -5,7 +5,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 if ([string]::IsNullOrWhiteSpace($TomcatHome)) {
-  $TomcatHome = Join-Path $env:USERPROFILE 'Documents\Codex\apache-tomcat-10.1.61'
+  $TomcatHome = Join-Path $env:USERPROFILE 'apache-tomcat-10.1.61'
 }
 if (-not (Test-Path -LiteralPath (Join-Path $TomcatHome 'bin\catalina.bat'))) {
   throw "Tomcat 10.1 was not found at '$TomcatHome'. Pass -TomcatHome with its installed path."
