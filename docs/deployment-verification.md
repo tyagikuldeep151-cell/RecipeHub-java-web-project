@@ -25,6 +25,7 @@
 
 5. After the launcher reports a healthy deployment, open the homepage and admin console at `http://localhost:8080/recipehub/` and `http://localhost:8080/recipehub/admin.html`.
    A healthy homepage/API response confirms that the application started; it does not verify administrator authentication. Complete a private sign-in and confirm the admin dashboard loads before treating persistent admin access as verified.
+   To replace a forgotten user password, use the admin console's **Manage accounts** table and **Set password** control. This requires an authenticated administrator session; passwords cannot be retrieved.
 
 ### Keep the local application available across VS Code sessions
 

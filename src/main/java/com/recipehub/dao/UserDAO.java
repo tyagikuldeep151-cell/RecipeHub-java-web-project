@@ -107,6 +107,18 @@ public class UserDAO {
     }
   }
 
+  public void resetPassword(long userId, String password) throws SQLException {
+    try (Connection connection = DatabaseConnection.open();
+         PreparedStatement statement = connection.prepareStatement(
+           "UPDATE users SET password_hash=? WHERE id=?")) {
+      statement.setString(1, PasswordHasher.hash(password));
+      statement.setLong(2, userId);
+      if (statement.executeUpdate() == 0) {
+        throw new IllegalArgumentException("The selected account no longer exists");
+      }
+    }
+  }
+
   public User updateProfile(long userId, String name, String email, String password) throws SQLException {
         String normalizedEmail = email.trim().toLowerCase(java.util.Locale.ROOT);
         String sql = password.isBlank()

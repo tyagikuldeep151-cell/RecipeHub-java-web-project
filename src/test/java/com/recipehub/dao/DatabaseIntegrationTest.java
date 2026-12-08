@@ -295,6 +295,49 @@ class DatabaseIntegrationTest {
   }
 
   @Test
+  void administratorCanResetUserPasswordButUnauthenticatedRequestCannot() throws Exception {
+    User admin = users.create("Password Reset Admin",
+      "password-reset-admin-" + UUID.randomUUID() + "@example.test", "admin-password-original", Role.ADMIN);
+    User member = users.create("Password Reset User",
+      "password-reset-user-" + UUID.randomUUID() + "@example.test", "user-password-original", Role.USER);
+    String newPassword = "new-password-for-user";
+
+    try {
+      HttpServletResponse response = mock(HttpServletResponse.class);
+      new AdminServlet().service(adminRequest(admin, "POST", "/users/" + member.id() + "/password",
+        "{\"password\":\"" + newPassword + "\"}"), response);
+
+      verify(response).setStatus(HttpServletResponse.SC_NO_CONTENT);
+      assertTrue(users.authenticate(member.email(), newPassword).isPresent());
+      assertTrue(users.authenticate(member.email(), "user-password-original").isEmpty());
+
+      HttpServletResponse invalidResponse = mock(HttpServletResponse.class);
+      new AdminServlet().service(adminRequest(admin, "POST", "/users/" + member.id() + "/password",
+        "{\"password\":\"short\"}"), invalidResponse);
+      verify(invalidResponse).sendError(
+        HttpServletResponse.SC_BAD_REQUEST, "Password must be between 8 and 128 characters");
+      assertTrue(users.authenticate(member.email(), newPassword).isPresent());
+
+      HttpSession memberSession = mock(HttpSession.class);
+      when(memberSession.getAttribute("userId")).thenReturn(member.id());
+      when(memberSession.getAttribute("role")).thenReturn("USER");
+      HttpServletRequest nonAdminRequest = mock(HttpServletRequest.class);
+      when(nonAdminRequest.getMethod()).thenReturn("POST");
+      when(nonAdminRequest.getPathInfo()).thenReturn("/users/" + member.id() + "/password");
+      when(nonAdminRequest.getSession(false)).thenReturn(memberSession);
+      HttpServletResponse nonAdminResponse = mock(HttpServletResponse.class);
+      new AdminServlet().service(nonAdminRequest, nonAdminResponse);
+
+      verify(nonAdminResponse).sendError(
+        HttpServletResponse.SC_FORBIDDEN, "Sign in with an admin account to continue");
+      assertTrue(users.authenticate(member.email(), newPassword).isPresent());
+    } finally {
+      users.delete(member.id());
+      users.delete(admin.id());
+    }
+  }
+
+  @Test
   void accountDeletionRollsBackEarlierDeletesWhenForeignKeyBlocksCommit() throws Exception {
     var user = users.create("Rollback Cook", "rollback-" + UUID.randomUUID() + "@example.test",
       "test-password-long", Role.USER);

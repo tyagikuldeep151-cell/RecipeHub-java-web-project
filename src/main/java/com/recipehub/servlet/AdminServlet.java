@@ -155,7 +155,12 @@ public class AdminServlet extends HttpServlet {
   @Override
   protected void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException {
     if (!requireAdmin(req, res)) return;
-    if (!"/users".equals(req.getPathInfo())) {
+    String path = req.getPathInfo();
+    if (path != null && path.startsWith("/users/") && path.endsWith("/password")) {
+      resetUserPassword(req, res, path);
+      return;
+    }
+    if (!"/users".equals(path)) {
       res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Choose a valid admin action");
       return;
     }
@@ -188,6 +193,40 @@ public class AdminServlet extends HttpServlet {
     } catch (SQLException e) {
       getServletContext().log("Unable to create account", e);
       res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Unable to create account");
+    }
+  }
+
+  private void resetUserPassword(HttpServletRequest req, HttpServletResponse res, String path)
+      throws IOException {
+    long userId;
+    try {
+      String id = path.substring("/users/".length(), path.length() - "/password".length());
+      userId = Long.parseLong(id);
+    } catch (NumberFormatException e) {
+      res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Choose a valid account");
+      return;
+    }
+    Map<?, ?> body;
+    try {
+      body = json.readValue(req.getReader(), Map.class);
+    } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+      res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Request must contain valid JSON");
+      return;
+    }
+    Object rawPassword = body == null ? null : body.get("password");
+    if (!(rawPassword instanceof String password) || password.length() < 8 || password.length() > 128) {
+      res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Password must be between 8 and 128 characters");
+      return;
+    }
+    try {
+      users.resetPassword(userId, password);
+      logActivity(req, "Reset password for account " + userId);
+      res.setStatus(HttpServletResponse.SC_NO_CONTENT);
+    } catch (IllegalArgumentException e) {
+      res.sendError(HttpServletResponse.SC_NOT_FOUND, e.getMessage());
+    } catch (SQLException e) {
+      getServletContext().log("Unable to reset account password", e);
+      res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Unable to reset account password");
     }
   }
 

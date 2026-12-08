@@ -57,13 +57,14 @@ All API responses use JSON unless the response is empty. Mutating API requests a
 | `DELETE /api/reviews/{reviewId}` | Delete the signed-in user's review | Review owner |
 | `GET /api/admin` | Load moderation queue, accounts, settings, statistics, reviews, and activity | Admin |
 | `POST /api/admin/users` | Create an account with a role | Admin |
+| `POST /api/admin/users/{id}/password` | Set a new password for an existing account | Admin |
 | `PATCH /api/admin/users/{id}` | Update an account or role | Admin |
 | `DELETE /api/admin/users/{id}` | Delete an account (an admin cannot delete their own active account) | Admin |
 | `PATCH /api/admin/{recipeId}` | Approve or reject a recipe | Admin |
 | `DELETE /api/admin/recipes/{id}` | Delete a recipe | Admin |
 | `PATCH /api/admin/settings` | Enable or disable new registrations | Admin |
 
-Protected admin endpoints re-check the account role against the database. The administrator signs in at `/admin.html`; regular users sign in through the main site.
+Protected admin endpoints re-check the account role against the database. To replace a forgotten user password, sign in at `/admin.html`, open **Manage accounts**, enter a new password for that account, and select **Set password**. Passwords are never displayed or retrievable; the administrator should share any temporary password privately. The administrator signs in at `/admin.html`; regular users sign in through the main site.
 
 ### Data model
 

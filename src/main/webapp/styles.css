@@ -171,6 +171,7 @@ button:disabled{cursor:wait;opacity:.65}
 .recipe-status-approved{background:#e4f1e5;color:#3d7046}
 .recipe-status-rejected{background:#f9e4df;color:#9e4938}
 .admin-user-edit-field{min-width:120px;width:100%;padding:8px 9px}
+.admin-password-reset-input{min-width:160px;width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:7px}
 .admin-table td .admin-user-edit-field{margin:0}
 .status-pill{display:inline-block;padding:5px 9px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
 
