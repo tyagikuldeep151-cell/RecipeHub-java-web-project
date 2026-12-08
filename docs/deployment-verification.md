@@ -4,6 +4,7 @@
 
 1. Install Java 17+, Maven 3.9+, and Apache Tomcat 10.1+.
 2. Set `RECIPEHUB_ADMIN_PASSWORD` in the environment that will start Tomcat. Use a unique value of 16–128 characters; keep it in a secret manager or local environment, not in source control.
+   Administrator bootstrap runs only once per database, while the `admin_password_initialized` setting is absent. Changing this variable after initialization does not reset the existing password; there is no default or retrievable admin credential. For local recovery, stop Tomcat and back up the database before using a controlled recovery procedure. Never alter bootstrap state on a shared or production database.
 3. Build and run all unit and H2 integration tests:
 
    ```powershell
@@ -23,6 +24,7 @@
    Use `RECIPEHUB_COOKIE_SECURE=true` when Tomcat or a trusted reverse proxy serves HTTPS. The local launcher stores H2 under `data\recipehub`; configure `RECIPEHUB_DB_USER`, `RECIPEHUB_DB_PASSWORD`, and `recipehub.db.poolSize` as needed.
 
 5. After the launcher reports a healthy deployment, open the homepage and admin console at `http://localhost:8080/recipehub/` and `http://localhost:8080/recipehub/admin.html`.
+   A healthy homepage/API response confirms that the application started; it does not verify administrator authentication. Complete a private sign-in and confirm the admin dashboard loads before treating persistent admin access as verified.
 
 ### Keep the local application available across VS Code sessions
 

@@ -107,6 +107,8 @@ $bytes = New-Object byte[] 32
 $env:RECIPEHUB_ADMIN_PASSWORD = [Convert]::ToBase64String($bytes)
 ```
 
+Administrator bootstrap is one-time per database. The password must be available to Tomcat when the application starts, and is applied only while the `admin_password_initialized` setting is absent. Setting or changing the environment variable for an already-initialized database does not reset the password. There is no default or retrievable administrator password. For a local lockout, stop Tomcat and back up the database before following a controlled recovery procedure; do not alter bootstrap state on a shared or production database.
+
 Set `CATALINA_HOME` to an Apache Tomcat 10.1 installation and run the supplied launcher after `mvn clean verify` has produced the WAR:
 
 ```powershell
