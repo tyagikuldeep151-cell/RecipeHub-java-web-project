@@ -51,7 +51,7 @@
         <p class="eyebrow coral" data-i18n="heroEyebrow">RECIPES FROM AROUND THE WORLD</p>
         <h1 data-i18n="heroTitle">A world of flavour<br><em>at your table.</em></h1>
         <p class="hero-copy" data-i18n="heroCopy">Explore recipes, family favourites, and stories shared by cooks around the world.</p>
-        <div class="search"><span>⌕</span><input id="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search recipes, ingredients, cuisines..." aria-label="Search recipes"><kbd>/</kbd></div>
+        <div class="search"><span>⌕</span><input id="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search recipes, ingredients, cuisines..." aria-label="Search recipes"><button class="search-clear" id="clear-search" type="button" aria-label="Clear search" data-i18n-aria-label="clearSearch" hidden>×</button><kbd>/</kbd></div>
         <button class="surprise-button" id="surprise-recipe" type="button">✦ <span data-i18n="surprise">Surprise me with a dish</span></button>
       </div>
       <div class="hero-art"><div class="sun"></div><div class="hero-card"><span class="pill" data-i18n="regionalKitchens">FROM KITCHENS EVERYWHERE</span><h3 data-i18n="sharedFood">Food tastes better when it's shared.</h3><div class="meta"><span><span id="hero-recipe-count">—</span> <span data-i18n="regionalRecipes">recipes to explore</span></span><span data-i18n="indiaLabel">Around the world</span></div></div></div>
@@ -134,6 +134,7 @@
       <div class="user-review-list" id="user-review-list" aria-live="polite"></div>
     </section>
     <section class="recipe-grid" id="recipe-grid" aria-live="polite"></section>
+    <p class="recipe-results-summary muted" id="recipe-results-summary" role="status" aria-live="polite"></p>
     <section class="home-inspiration" id="home-inspiration" aria-labelledby="home-inspiration-title">
       <div class="home-inspiration-heading">
         <p class="eyebrow coral" data-i18n="homeGuideEyebrow">A LITTLE INSPIRATION</p>
