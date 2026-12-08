@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RecipeHub — Cook something memorable</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261118-1">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#discover" data-view="discover"><span class="brandmark">✦</span><span>Recipe<span>Hub</span></span></a>
+    <p class="eyebrow" data-i18n="kitchenOnline">YOUR KITCHEN, ONLINE</p>
+    <nav aria-label="Main navigation" data-i18n-aria-label="mainNavigation">
+      <a class="active" href="#discover" data-view="discover">⌂ <span data-i18n="discover">Discover</span></a>
+      <a href="#saved" data-view="saved">♡ <span data-i18n="saved">Saved recipes</span></a>
+      <a href="#my-recipes" data-view="mine">▤ <span data-i18n="myRecipes">My recipes</span></a>
+      <a href="#my-reviews" data-view="reviews">★ <span>My reviews</span></a>
+      <a href="#community" data-view="community">◎ <span data-i18n="community">Community</span></a>
+    </nav>
+    <div class="sidebar-card">
+      <span class="mini-orb">✦</span>
+      <strong data-i18n="shareSecret">Share your secret</strong>
+      <p data-i18n="sharePrompt">Turn your favourite dish into someone else's new tradition.</p>
+      <button class="button light" type="button" data-open="share"><span data-i18n="shareRecipe">Share a recipe</span> <span>→</span></button>
+    </div>
+    <div class="profile">
+      <button class="avatar account-open" type="button" aria-label="Open account" data-i18n-aria-label="openAccount">?</button>
+      <div class="account-summary"><strong>Sign in</strong><small>Join the community</small></div>
+      <button class="icon-btn account-open" type="button" aria-label="Account options" data-i18n-aria-label="openAccount">•••</button>
+    </div>
+    <a class="admin-link" href="admin.html">Admin sign-in →</a>
+  </aside>
+  <main>
+    <header class="topbar">
+      <button class="mobile-menu" type="button" aria-label="Toggle navigation" data-i18n-aria-label="toggleNavigation">☰</button>
+      <div class="crumb"><span id="breadcrumb" data-i18n="discover">Discover</span> <span>/</span> <span id="view-label" data-i18n="allRecipes">All recipes</span></div>
+      <label class="language-switch"><span data-i18n="language">Language</span>
+        <select id="language-select" aria-label="Choose language" data-i18n-aria-label="languageHint">
+          <option value="en">English</option><option value="hi">हिन्दी</option>
+        </select>
+      </label>
+      <div class="header-actions">
+        <button class="icon-btn" type="button" id="notifications" aria-label="Notifications" data-i18n-aria-label="notificationLabel">♧</button>
+        <button class="avatar small account-open" type="button" aria-label="Open account" data-i18n-aria-label="openAccount">?</button>
+      </div>
+    </header>
+    <section class="hero" id="discover">
+      <div>
+        <p class="eyebrow coral" data-i18n="heroEyebrow">RECIPES FROM AROUND THE WORLD</p>
+        <h1 data-i18n="heroTitle">A world of flavour<br><em>at your table.</em></h1>
+        <p class="hero-copy" data-i18n="heroCopy">Explore recipes, family favourites, and stories shared by cooks around the world.</p>
+        <div class="search"><span>⌕</span><input id="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search recipes, ingredients, cuisines..." aria-label="Search recipes"><kbd>/</kbd></div>
+        <button class="surprise-button" id="surprise-recipe" type="button">✦ <span data-i18n="surprise">Surprise me with a dish</span></button>
+      </div>
+      <div class="hero-art"><div class="sun"></div><div class="hero-card"><span class="pill" data-i18n="regionalKitchens">FROM KITCHENS EVERYWHERE</span><h3 data-i18n="sharedFood">Food tastes better when it's shared.</h3><div class="meta"><span><span id="hero-recipe-count">—</span> <span data-i18n="regionalRecipes">recipes to explore</span></span><span data-i18n="indiaLabel">Around the world</span></div></div></div>
+    </section>
+    <section class="community-hub hidden" id="community-hub" aria-labelledby="community-title">
+      <div class="community-welcome">
+        <p class="eyebrow coral" data-i18n="communityEyebrow">THE RECIPEHUB COMMUNITY</p>
+        <h1 id="community-title" data-i18n="communityTitle">Good food brings us together.</h1>
+        <p class="muted" data-i18n="communityIntro">Meet the cooks behind the recipes and find something worth sharing at your own table.</p>
+        <div class="community-stats">
+          <article><strong id="community-cook-count">—</strong><span data-i18n="communityCooks">home cooks</span></article>
+          <article><strong id="community-recipe-count">—</strong><span data-i18n="communityRecipes">recipes shared</span></article>
+          <article><strong id="community-review-count">—</strong><span data-i18n="communityReviews">reviews shared</span></article>
+        </div>
+      </div>
+      <div class="community-highlights">
+        <section class="community-panel">
+          <p class="eyebrow" data-i18n="communityMeetCooks">MEET THE COOKS</p>
+          <div class="community-cooks" id="community-cooks"></div>
+          <button class="button light community-share" type="button" data-open="share"><span data-i18n="shareRecipe">Share a recipe</span><span>→</span></button>
+        </section>
+        <aside class="community-feature" id="community-feature"></aside>
+      </div>
+    </section>
+    <section class="my-recipes-dashboard hidden" id="my-recipes-dashboard" aria-labelledby="my-recipes-heading">
+      <div class="my-recipes-header">
+        <div>
+          <p class="eyebrow coral">YOUR RECIPE BOX</p>
+          <h1 id="my-recipes-heading">My recipes</h1>
+          <p class="muted">Track your submissions, update a recipe, or check its review status.</p>
+        </div>
+        <button class="button coral-btn" type="button" data-open="share">Share a recipe <span>+</span></button>
+      </div>
+      <div class="my-recipes-tools">
+        <label for="my-recipes-search">Search your recipe history</label>
+        <input id="my-recipes-search" type="search" placeholder="Search your recipes...">
+        <span class="muted" id="my-recipes-count" aria-live="polite">0 recipes</span>
+      </div>
+      <div class="my-recipes-table-wrap">
+        <table class="my-recipes-table">
+          <thead><tr><th>Recipe</th><th>Category</th><th>Time</th><th>Status</th><th>Rating</th><th>Actions</th></tr></thead>
+          <tbody id="my-recipes-table"></tbody>
+        </table>
+      </div>
+      <p class="my-recipes-empty hidden" id="my-recipes-empty">You haven't shared a recipe yet. Start with a favourite from your kitchen.</p>
+    </section>
+    <section class="missing-recipe-panel hidden" id="missing-recipe-panel" aria-live="polite" aria-labelledby="missing-recipe-heading">
+      <div>
+        <p class="eyebrow coral" data-i18n="communityFeature">NOT IN OUR RECIPE BOX YET</p>
+        <h2 id="missing-recipe-heading" data-i18n="missingRecipeHeading">Couldn't find that dish?</h2>
+        <p><strong id="missing-recipe-query"></strong> <span data-i18n="missingRecipeCopy">Add it to RecipeHub by sharing the ingredients and steps with the community.</span></p>
+      </div>
+      <button class="button missing-recipe-submit" id="suggest-missing-recipe" type="button" data-i18n="missingRecipeButton">Add this dish to RecipeHub →</button>
+    </section>
+    <section class="section-head">
+      <div><p class="eyebrow" id="section-eyebrow">FRESH FROM THE COMMUNITY</p><h2 id="section-title">Find your next favourite</h2></div>
+      <div class="filters" aria-label="Filter by category">
+        <button class="filter active" type="button" data-category="all"><span data-i18n="all">All</span> <span class="filter-count" data-count-for="all"></span></button>
+        <button class="filter" type="button" data-category="Breakfast"><span data-i18n="breakfast">Breakfast</span> <span class="filter-count" data-count-for="Breakfast"></span></button>
+        <button class="filter" type="button" data-category="Dinner"><span data-i18n="dinner">Dinner</span> <span class="filter-count" data-count-for="Dinner"></span></button>
+        <button class="filter" type="button" data-category="Dessert"><span data-i18n="dessert">Dessert</span> <span class="filter-count" data-count-for="Dessert"></span></button>
+        <button class="filter" type="button" data-category="Vegetarian"><span data-i18n="vegetarian">Vegetarian</span> <span class="filter-count" data-count-for="Vegetarian"></span></button>
+      </div>
+      <div class="recipe-facets">
+        <label><span data-i18n="region">Region</span>
+          <select id="region-filter" aria-label="Filter recipes by region or country" data-i18n-aria-label="regionFilterHint">
+            <option value="all" data-i18n="allRegions">All regions</option>
+          </select>
+        </label>
+        <label><span data-i18n="dietaryPreference">Dietary preference</span>
+          <select id="diet-filter" aria-label="Filter recipes by dietary preference">
+            <option value="all" data-i18n="allDiets">All diets</option><option>Vegetarian</option><option>Vegan</option>
+            <option>Gluten-free</option><option>Contains dairy</option>
+          </select>
+        </label>
+      </div>
+    </section>
+    <section class="user-reviews hidden" id="user-reviews" aria-labelledby="user-reviews-title">
+      <div class="section-head"><div><p class="eyebrow">YOUR CONTRIBUTIONS</p><h2 id="user-reviews-title">Ratings and comments</h2></div></div>
+      <div class="user-review-list" id="user-review-list" aria-live="polite"></div>
+    </section>
+    <section class="recipe-grid" id="recipe-grid" aria-live="polite"></section>
+    <section class="home-inspiration" id="home-inspiration" aria-labelledby="home-inspiration-title">
+      <div class="home-inspiration-heading">
+        <p class="eyebrow coral" data-i18n="homeGuideEyebrow">A LITTLE INSPIRATION</p>
+        <h2 id="home-inspiration-title" data-i18n="homeGuideTitle">From “what should I cook?” to “that was delicious.”</h2>
+        <p class="muted" data-i18n="homeGuideCopy">Find a dish for tonight, keep the recipes you love close, and pass your own favourites along.</p>
+      </div>
+      <div class="home-inspiration-steps">
+        <article class="home-inspiration-card">
+          <span class="home-step-number">01</span>
+          <h3 data-i18n="homeGuideFindTitle">Find your next favourite</h3>
+          <p data-i18n="homeGuideFindCopy">Search by dish, ingredient, region, or the way you like to eat.</p>
+          <button class="home-guide-link" id="home-guide-discover" type="button" data-i18n="homeGuideFindAction">Explore the recipes →</button>
+        </article>
+        <article class="home-inspiration-card">
+          <span class="home-step-number">02</span>
+          <h3 data-i18n="homeGuideSaveTitle">Keep a little inspiration</h3>
+          <p data-i18n="homeGuideSaveCopy">Save dishes you want to make and return to them whenever you need an idea.</p>
+          <button class="home-guide-link" id="home-guide-saved" type="button" data-i18n="homeGuideSaveAction">Open saved recipes →</button>
+        </article>
+        <article class="home-inspiration-card">
+          <span class="home-step-number">03</span>
+          <h3 data-i18n="homeGuideShareTitle">Share what makes it special</h3>
+          <p data-i18n="homeGuideShareCopy">Add your recipe and the little details that make it yours.</p>
+          <button class="home-guide-link" type="button" data-open="share"><span data-i18n="homeGuideShareAction">Share your recipe →</span></button>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div class="modal hidden" id="share" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <div class="modal-card">
+      <button class="close" type="button" data-close aria-label="Close">×</button>
+      <p class="eyebrow coral" data-i18n="shareNewRecipe">NEW RECIPE</p><h2 id="share-title" data-i18n="shareTitle">Share something delicious.</h2>
+      <p class="muted" data-i18n="shareApproval">Your recipe will be reviewed by our community team before it goes live.</p>
+      <form id="recipe-form">
+        <label><span data-i18n="recipeTitleLabel">Recipe title</span><input name="title" required maxlength="140" data-i18n-placeholder="recipeTitlePlaceholder" placeholder="e.g. Sunday family recipe"></label>
+        <div class="two">
+          <label><span data-i18n="categoryLabel">Category</span><select name="category"><option value="Breakfast" data-i18n="breakfast">Breakfast</option><option value="Dinner" data-i18n="dinner">Dinner</option><option value="Dessert" data-i18n="dessert">Dessert</option><option value="Vegetarian" data-i18n="vegetarian">Vegetarian</option></select></label>
+          <label><span data-i18n="difficultyLabel">Difficulty</span><select name="difficulty"><option value="Easy" data-i18n="easy">Easy</option><option value="Intermediate" data-i18n="intermediate">Intermediate</option><option value="Advanced" data-i18n="advanced">Advanced</option></select></label>
+        </div>
+        <label><span data-i18n="regionLabel">Region or country</span><input name="region" required maxlength="60" data-i18n-placeholder="regionPlaceholder" placeholder="e.g. Kerala, Italy, or your hometown"></label>
+        <div class="two">
+          <label>Prep time (minutes)<input name="prepMinutes" type="number" min="0" max="1440" value="10" required></label>
+          <label>Cook time (minutes)<input name="cookMinutes" type="number" min="0" max="1440" value="20" required></label>
+        </div>
+        <label>Photo URL (HTTPS)<input name="imageUrl" type="url" maxlength="500" placeholder="https://example.com/your-dish.jpg"></label>
+        <fieldset class="dietary-options"><legend data-i18n="dietTagsLabel">Dietary tags</legend>
+          <label><input type="checkbox" name="dietaryTags" value="Vegetarian"> <span data-i18n="vegetarian">Vegetarian</span></label>
+          <label><input type="checkbox" name="dietaryTags" value="Vegan"> <span data-i18n="vegan">Vegan</span></label>
+          <label><input type="checkbox" name="dietaryTags" value="Gluten-free"> <span data-i18n="glutenFree">Gluten-free</span></label>
+          <label><input type="checkbox" name="dietaryTags" value="Contains dairy"> <span data-i18n="containsDairy">Contains dairy</span></label>
+        </fieldset>
+        <label><span data-i18n="descriptionLabel">Short description</span><textarea name="description" required maxlength="500" data-i18n-placeholder="descriptionPlaceholder" placeholder="What makes this recipe special?"></textarea></label>
+        <label><span data-i18n="ingredientsLabel">Ingredients</span><textarea name="ingredients" required data-i18n-placeholder="ingredientsPlaceholder" placeholder="One ingredient per line"></textarea></label>
+        <label><span data-i18n="instructionsLabel">Instructions</span><textarea name="instructions" required data-i18n-placeholder="instructionsPlaceholder" placeholder="Tell us how to make it"></textarea></label>
+        <button class="button coral-btn" type="submit"><span data-i18n="submitForReview">Submit for review</span> <span>→</span></button>
+      </form>
+    </div>
+  </div>
+  <div class="modal hidden" id="account" role="dialog" aria-modal="true" aria-labelledby="account-title">
+    <div class="modal-card">
+      <button class="close" type="button" data-close aria-label="Close">×</button>
+      <p class="eyebrow coral" data-i18n="userSignIn">USER SIGN-IN</p><h2 id="account-title">Welcome to RecipeHub.</h2>
+      <p class="muted" id="account-message">Sign in to share recipes, review dishes, and see your own submissions.</p>
+      <p id="auth-error" class="auth-error hidden" role="alert"></p>
+      <form id="login-form">
+        <label id="signup-name-wrap" class="hidden"><span data-i18n="nameLabel">Name</span><input name="name" maxlength="80" autocomplete="name" data-i18n-placeholder="namePlaceholder" placeholder="Your name"></label>
+        <label><span data-i18n="emailLabel">Email</span><input name="email" type="email" required autocomplete="username"></label>
+        <label><span data-i18n="passwordLabel">Password</span><input name="password" type="password" required minlength="8" autocomplete="current-password" data-i18n-placeholder="passwordPlaceholder" placeholder="At least 8 characters"></label>
+        <button class="button coral-btn" id="auth-submit" type="submit">Sign in <span>→</span></button>
+      </form>
+      <form id="profile-form" class="hidden">
+        <label>Name<input name="name" maxlength="80" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" maxlength="160" required autocomplete="email"></label>
+        <label>New password (leave blank to keep current)<input name="password" type="password" minlength="8" maxlength="128" autocomplete="new-password"></label>
+        <button class="button coral-btn" type="submit">Save profile <span>→</span></button>
+      </form>
+      <button id="account-mode-toggle" class="filter" type="button">Create an account</button>
+      <button id="logout" class="filter hidden" type="button">Sign out</button>
+      <p class="muted account-hint" id="account-hint">Sign in with your account, or create one to share recipes.</p>
+      <a class="admin-link modal-admin-link" href="admin.html" data-i18n="adminSignIn">Admin sign-in →</a>
+    </div>
+  </div>
+  <div class="modal hidden" id="recipe-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title"><div class="modal-card" id="detail-content"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="api-client.js?v=20261118-1"></script>
+  <script src="dish-gallery.js?v=20261118-2"></script>
+  <script src="app.js?v=20261118-1"></script>
+</body>
+</html>
