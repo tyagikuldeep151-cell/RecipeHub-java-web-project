@@ -19,6 +19,7 @@
 .dietary-options input{accent-color:var(--coral)}
 .recipe-origin{margin:10px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
 .recipe-open{margin-top:12px;padding:0;border:0;background:none;color:var(--coral);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.share-recipe-link{margin:12px 0}
 #account-mode-toggle{margin-top:12px}
 .filter-count{margin-left:4px;color:var(--muted);font-variant-numeric:tabular-nums}
 .language-switch{display:flex;grid-auto-flow:column;align-items:center;gap:8px;color:var(--muted);font-size:11px;white-space:nowrap}
