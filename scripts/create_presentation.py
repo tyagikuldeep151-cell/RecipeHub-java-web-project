@@ -116,7 +116,7 @@ c.showPage()
 base(c, 4); heading(c, '03  /  EXPERIENCE', 'A discovery flow built for real cooks', 'Live RecipeHub interface: responsive navigation, bilingual controls and recipe discovery.')
 image(c, UI_SCREENSHOT, 72, 105, 710, 365)
 box(c, 800, 105, 365, 365); txt(c, 835, 422, 'WHAT THE USER CAN DO', 11, BERRY, 'Helvetica-Bold')
-for i, item in enumerate(['Search by dish or ingredient', 'Filter by category, region and diet', 'Open clean, readable recipe steps', 'Save favourites for later', 'Leave a rating and useful comment', 'Move from discovery to contribution']): bullet(c, 840, 374 - i * 42, item, AMBER if i % 2 == 0 else MOSS, 15)
+for i, item in enumerate(['Search by dish or ingredient', 'Filter by category, region and diet', 'Open clean, readable recipe steps', 'Save favourites for later', 'Leave a rating and useful comment', 'Share an approved recipe with a direct link']): bullet(c, 840, 374 - i * 42, item, AMBER if i % 2 == 0 else MOSS, 15)
 txt(c, 72, 82, 'HTML5/CSS3 · English-Hindi UI · modal forms · saved recipes · loading states · toast feedback', 15, MUTED, 'Helvetica', maxw=1080)
 c.showPage()
 
@@ -148,7 +148,7 @@ for i, (value, label) in enumerate(stats):
     fit_text(c, x + 78, 463, label, 13, NAVY if i != 1 else white, 'Helvetica-Bold', maxw=245, min_size=10)
 evidence = [
     ('CODE QUALITY & TESTING · 10 MARKS', '31 tests cover servlet roles, CSRF, validation, credential migration, approved reviews, rollback and JDBC concurrency.'),
-    ('TEAMWORK & COLLABORATION · 5 MARKS', 'Four teammates are named. Show each person’s real GitHub commits or reviewed pull requests as contribution evidence.'),
+    ('TEAMWORK & COLLABORATION · 5 MARKS', 'Merged PRs: Vartika (#2), accessible search; Vedika (#3), recipe links; Harshit (#4), review validation and tests.'),
     ('INNOVATION / EXTRA EFFORT · 2 MARKS', 'English/Hindi discovery, source-attributed recipe images, moderated publishing, async audit logging and deployment scripts.'),
 ]
 for i, (head, body) in enumerate(evidence):

@@ -15,7 +15,8 @@
 - [x] Servlet authorization, CSRF, credential migration, transaction rollback and concurrent registration tests.
 - [x] Architecture and ER documentation.
 - [x] Regenerate the final presentation PDF from the updated presentation content so the new concurrency feature appears in the submitted deck.
-- [x] Team Insidious details recorded in the README and final presentation.
+- [x] Team Insidious details and merged collaborator contributions recorded in the README and final presentation.
+- [x] GitHub Actions runs the Maven verification for pushes and pull requests.
 - [x] Build completed successfully on JDK 21.0.12 with Maven compiler release 17.
 - [x] Live local deployment smoke checks passed after configuring `RECIPEHUB_ADMIN_PASSWORD`; demo credentials are no longer used.
 
@@ -23,9 +24,9 @@
 
 1. Java compatibility is satisfied through the Java 17+ runtime requirement and Maven compiler release 17.
 2. `mvn clean verify` passes locally on JDK 21.0.12 and targets Java 17. Repeat deployment testing with a deployment-specific admin secret before submission.
-3. Confirm all final-review changes are committed and pushed to the public repository; local H2 databases, backups and secrets must remain excluded.
+3. Confirm final-review changes are merged to the public repository; local H2 databases, backups and secrets must remain excluded.
 4. The exact public GitHub URL is included in the README and regenerated presentation.
-5. To evidence Teamwork & Collaboration, have each collaborator complete and submit a real, scoped change from their own GitHub account; review and merge the PRs, then add a truthful contribution summary.
+5. Teamwork evidence is available in merged pull requests #2 (Vartika: accessible recipe search), #3 (Vedika: shareable recipe links), and #4 (Harshit: review validation, regression tests, and submission verification). Keep contribution descriptions aligned with the actual PRs.
 6. The final WAR passed an isolated Tomcat end-to-end check using temporary H2: user registration, recipe submission/history, admin sign-in/moderation/dashboard, and review submission/listing. Before portal submission, verify the asynchronous admin activity feed and full account/settings workflow on the persistent deployment.
 7. Submit the regenerated presentation PDF and public repository URL through the student portal.
 
@@ -40,6 +41,6 @@
 ## Review 2 rubric check
 
 - Code Quality & Testing: the latest clean verification passes 31 tests, including CSRF issue/accept/reject, recipe/review authorization and validation, admin role checks and mutation access control, credential migration, transaction rollback and concurrent JDBC flows.
-- Teamwork & Collaboration: team identities are present, but individual contribution evidence must come from actual collaborator-authored commits or reviewed pull requests.
+- Teamwork & Collaboration: merged collaborator-authored pull requests #2, #3, and #4 document scoped contributions by Vartika, Vedika, and Harshit.
 - Innovation / Extra Effort: bilingual discovery, source-attributed recipe imagery, moderated contributions, asynchronous activity logging and repeatable deployment scripts.
 - This is a Java web project; use the web-based Review 2 rubric.
