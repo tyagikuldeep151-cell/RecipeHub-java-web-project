@@ -36,7 +36,7 @@
 
 - `pom.xml` is configured with `<maven.compiler.release>17</maven.compiler.release>`.
 - `mvn clean verify` passes with 32 tests, 0 failures and 0 errors; the build targets Java 17-compatible bytecode.
-- GitHub Actions is configured to run the same Maven verification on pushes and pull requests.
+- GitHub Actions Java CI passed on `main` for the final commit, running the same Maven verification on pushes and pull requests.
 - The final WAR passed an isolated Tomcat end-to-end check using disposable H2. The latest WAR is also deployed to the persistent local Tomcat; the homepage and recipes API return HTTP 200, and the unwanted image-less recipe has been removed.
 - The regenerated 8-slide PDF has been visually reviewed in the browser; all slides render without visible clipping or overflow.
 - The deployment-path failure found during this audit is fixed: `DatabaseConnection` accepts `-Drecipehub.db`, and the launcher uses a project-local Tomcat base plus `data\recipehub`.

@@ -69,8 +69,9 @@ The script does not create or guess certificates. Provision a certificate matchi
 
 ## Latest verification evidence
 
-- `mvn clean verify`: **31 tests passed, 0 failures, 0 errors**. The build targets Java 17 bytecode.
+- `mvn clean verify`: **32 tests passed, 0 failures, 0 errors**. The build targets Java 17 bytecode.
 - Test coverage includes password hashing and rejection of plaintext authentication; transactional legacy credential migration; rejection of public demo accounts; servlet login/session rotation, role enforcement and input validation; CSRF issue/accept/reject behavior; approved-recipe-only reviews; unique-email registration and concurrent reviews; moderation of missing recipes; and account-delete rollback integrity.
 - An isolated Tomcat 10.1.61 deployment of the final WAR passed an end-to-end workflow using a disposable H2 database and randomly generated admin secret: user registration, recipe submission/history, admin sign-in/moderation/dashboard, and review submission/listing. Homepage and API requests returned HTTP 200; the review was reflected in the admin dashboard statistics. Tomcat shut down cleanly, and the project database was not used.
 - The isolated smoke-test credential and database were not persisted in the repository or the project's development database.
-- A live local Tomcat 10.1.61 deployment is running on port 8080 with the file-backed project H2 database. The homepage, admin page, recipes API, and auth API returned HTTP 200; an unauthenticated protected admin request returned HTTP 403. This existing instance was not replaced during the isolated final-WAR run.
+- The final WAR is running on local Tomcat 10.1.61 with the file-backed project H2 database. The homepage and recipes API return HTTP 200, the API serves 86 recipes, and an unauthenticated admin API request returns HTTP 403. Browser verification confirmed recipe rendering, English/Hindi switching, and no JavaScript page errors.
+- Persistent authenticated admin feed/settings access remains a manual check because the existing admin credential is not stored in the repository. The same dashboard, activity-feed, and registration-settings flow passes an authenticated servlet integration test using disposable in-memory H2.
