@@ -64,6 +64,8 @@ const languageText = {
     recipes: 'recipes', savedEmpty: 'No saved recipes yet. Tap the heart on a recipe to save it.',
     noResults: 'No recipes found. Try another search or category.',
     viewRecipe: 'View recipe & reviews →', loading: 'Loading recipes…',
+    copyRecipeLink: 'Copy recipe link', recipeLinkCopied: 'Recipe link copied.',
+    recipeLinkCopyFailed: 'Could not copy the recipe link. Check browser permissions and try again.',
     loadError: 'Could not load recipes.', tryAgain: 'Try again', detail: 'Recipe details',
     ingredients: 'Ingredients', instructions: 'Detailed method', reviews: 'Reviews',
     prepStep: 'Before you begin, read the full method, measure the ingredients, and finish any chopping, rinsing, soaking, or draining. Keep everything within reach before cooking or assembling.',
@@ -152,6 +154,8 @@ const languageText = {
     recipes: 'व्यंजन', savedEmpty: 'अभी कोई व्यंजन सहेजा नहीं है। सहेजने के लिए दिल का निशान दबाएँ।',
     noResults: 'कोई व्यंजन नहीं मिला। दूसरी खोज या श्रेणी आज़माएँ।',
     viewRecipe: 'रेसिपी और समीक्षाएँ देखें →', loading: 'व्यंजन लोड हो रहे हैं…',
+    copyRecipeLink: 'रेसिपी लिंक कॉपी करें', recipeLinkCopied: 'रेसिपी लिंक कॉपी हो गया।',
+    recipeLinkCopyFailed: 'रेसिपी लिंक कॉपी नहीं हो सका। ब्राउज़र की अनुमति जाँचकर फिर कोशिश करें।',
     loadError: 'व्यंजन लोड नहीं हो सके।', tryAgain: 'फिर कोशिश करें', detail: 'रेसिपी विवरण',
     ingredients: 'सामग्री', instructions: 'विस्तृत विधि', reviews: 'समीक्षाएँ',
     prepStep: 'शुरू करने से पहले पूरी विधि पढ़ें। Ingredients नापें, chopping, rinsing, soaking या draining पूरी करें और सब पास रखें। फिर cooking या assembling शुरू करें।',
@@ -914,6 +918,18 @@ async function loadRecipes() {
     recipes = loadedRecipes;
     addRecipeRegions();
     render();
+    const sharedRecipe = new URL(window.location.href).searchParams.get('recipe');
+    if (sharedRecipe !== null) {
+      const recipeId = Number(sharedRecipe);
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete('recipe');
+      window.history.replaceState(window.history.state, '', cleanUrl.href);
+      if (!Number.isSafeInteger(recipeId) || recipeId <= 0 || !recipes.some(recipe => recipe.id === recipeId)) {
+        toast(t('invalidRecipe'));
+      } else {
+        await openRecipe(recipeId);
+      }
+    }
   } catch (error) {
     if (loadToken !== recipeLoadToken) return;
     console.error('Unable to load recipes.', error);
@@ -991,6 +1007,21 @@ async function toggleSaved(id) {
   render();
 }
 
+async function copyRecipeLink(id) {
+  const link = new URL(window.location.href);
+  link.search = '';
+  link.hash = '';
+  link.searchParams.set('recipe', String(id));
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard access is unavailable.');
+    await navigator.clipboard.writeText(link.href);
+    toast(t('recipeLinkCopied'));
+  } catch (error) {
+    console.error('Unable to copy the recipe link.', error);
+    toast(t('recipeLinkCopyFailed'));
+  }
+}
+
 async function openRecipe(id) {
   const recipe = recipes.find(item => item.id === id);
   if (!recipe) {
@@ -1011,6 +1042,7 @@ async function openRecipe(id) {
     <p class="eyebrow coral">${escapeHtml(languageText[currentLanguage].categories[recipe.category] || recipe.category)} · ${escapeHtml(currentLanguage === 'hi' ? regionsHi[recipe.region] || recipe.region : recipe.region)} · ${escapeHtml(currentLanguage === 'hi' ? ({ Easy: 'आसान', Intermediate: 'मध्यम', Advanced: 'थोड़ी मुश्किल' })[recipe.difficulty] || recipe.difficulty : recipe.difficulty)}</p>
     <h2 id="detail-title">${escapeHtml(recipe.title)}</h2>
     <p class="muted">${escapeHtml(recipeDescription(recipe.description))}</p>
+    ${recipe.status === 'APPROVED' ? `<button class="filter share-recipe-link" type="button" data-share-recipe="${recipe.id}">${escapeHtml(t('copyRecipeLink'))}</button>` : ''}
     <div class="dish-gallery-frame${image ? '' : ' hidden'}">
       <img class="dish-gallery-image" src="${image}" alt="${escapeHtml(recipe.title)}" loading="lazy">
       <button class="dish-gallery-arrow previous hidden" type="button" data-gallery-direction="previous" aria-label="Previous photo">‹</button>
@@ -1074,6 +1106,8 @@ document.querySelectorAll('[data-open="share"]').forEach(button => button.addEve
 }));
 document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('.modal').classList.add('hidden')));
 document.addEventListener('click', event => {
+  const shareRecipeButton = event.target.closest('[data-share-recipe]');
+  if (shareRecipeButton) copyRecipeLink(Number(shareRecipeButton.dataset.shareRecipe));
   const close = event.target.closest('[data-close]');
   if (close) {
     const closingModal = close.closest('.modal');
