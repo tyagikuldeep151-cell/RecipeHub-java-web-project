@@ -94,7 +94,7 @@ Requirements: Java 17 or later, Maven 3.9+, and Apache Tomcat 10.1+. Maven compi
 mvn clean verify
 ```
 
-The tests use isolated in-memory H2 databases. The current verification evidence is **32 tests passed, 0 failures, 0 errors**. Coverage includes password migration, authorization, CSRF, input validation, approved-recipe reviews, transaction rollback, concurrent database operations, and authenticated admin dashboard/settings behavior.
+The tests use isolated in-memory H2 databases. The current verification evidence is **33 tests passed, 0 failures, 0 errors**. Coverage includes password migration, authorization, CSRF, input validation, approved-recipe reviews, transaction rollback, concurrent database operations, and authenticated admin dashboard/settings/password-reset behavior.
 
 The test suites are `DatabaseIntegrationTest`, `PasswordHasherTest`, `RecipeServiceTest`, `AuthenticationServletTest`, `CsrfFilterTest`, and `ProtectedServletTest`. Maven test configuration disables administrator bootstrap and uses an in-memory database; test runs do not need the development database or an admin secret. GitHub Actions runs the same clean Maven verification for pushes and pull requests.
 
@@ -151,7 +151,7 @@ The submitted presentation is [available as a PDF](outputs/RecipeHub_Project_Pre
 
 This Java web project aligns with the web-based rubric:
 
-- **Code Quality & Testing (10):** layered servlets/services/DAOs, prepared JDBC, HikariCP, security controls, and the 32-test Maven verification described above.
+- **Code Quality & Testing (10):** layered servlets/services/DAOs, prepared JDBC, HikariCP, security controls, and the 33-test Maven verification described above.
 - **Teamwork & Collaboration (5):** four contributors are visible on the [GitHub contributors dashboard](https://github.com/tyagikuldeep151-cell/RecipeHub-java-web-project/graphs/contributors). The merged work is attributable as follows:
 
   | Contributor | GitHub account | Contribution evidence |

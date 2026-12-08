@@ -141,13 +141,13 @@ txt(c, 510, 95, 'Prepared SQL · foreign keys · PBKDF2-HMAC-SHA256 · recipe ap
 
 # 7. Review 2 rubric evidence
 base(c, 7); heading(c, '06  /  REVIEW 2', 'Three criteria, concrete evidence', 'Java web rubric: Code Quality & Testing (10) · Teamwork & Collaboration (5) · Innovation / Extra Effort (2).')
-stats = [('32', 'AUTOMATED TESTS'), ('0', 'FAILURES / ERRORS'), ('403', 'MISSING-CSRF CHECK')]
+stats = [('33', 'AUTOMATED TESTS'), ('0', 'FAILURES / ERRORS'), ('403', 'MISSING-CSRF CHECK')]
 for i, (value, label) in enumerate(stats):
     x = 75 + i * 385; box(c, x, 435, 345, 72, PALE if i != 1 else NAVY)
     txt(c, x + 20, 460, value, 23, BERRY if i != 1 else AMBER, 'Helvetica-Bold')
     fit_text(c, x + 78, 463, label, 13, NAVY if i != 1 else white, 'Helvetica-Bold', maxw=245, min_size=10)
 evidence = [
-    ('CODE QUALITY & TESTING · 10 MARKS', '32 tests cover servlet roles, CSRF, validation, credential migration, admin settings, approved reviews, rollback and JDBC concurrency.'),
+    ('CODE QUALITY & TESTING · 10 MARKS', '33 tests cover servlet roles, CSRF, validation, credential migration, admin settings and password resets, approved reviews, rollback and JDBC concurrency.'),
     ('TEAMWORK & COLLABORATION · 5 MARKS', 'Four teammates are named. Show each person’s real GitHub commits or reviewed pull requests as contribution evidence.'),
     ('INNOVATION / EXTRA EFFORT · 2 MARKS', 'English/Hindi discovery, source-attributed recipe images, moderated publishing, async audit logging and deployment scripts.'),
 ]

@@ -72,7 +72,7 @@ The script does not create or guess certificates. Provision a certificate matchi
 
 ## Latest verification evidence
 
-- `mvn clean verify`: **32 tests passed, 0 failures, 0 errors**. The build targets Java 17 bytecode.
+- `mvn clean verify`: **33 tests passed, 0 failures, 0 errors**. The build targets Java 17 bytecode.
 - Test coverage includes password hashing and rejection of plaintext authentication; transactional legacy credential migration; rejection of public demo accounts; servlet login/session rotation, role enforcement and input validation; CSRF issue/accept/reject behavior; approved-recipe-only reviews; unique-email registration and concurrent reviews; moderation of missing recipes; and account-delete rollback integrity.
 - An isolated Tomcat 10.1.61 deployment of the final WAR passed an end-to-end workflow using a disposable H2 database and randomly generated admin secret: user registration, recipe submission/history, admin sign-in/moderation/dashboard, and review submission/listing. Homepage and API requests returned HTTP 200; the review was reflected in the admin dashboard statistics. Tomcat shut down cleanly, and the project database was not used.
 - The isolated smoke-test credential and database were not persisted in the repository or the project's development database.

@@ -35,7 +35,7 @@
 ## Verification status in this workspace
 
 - `pom.xml` is configured with `<maven.compiler.release>17</maven.compiler.release>`.
-- `mvn clean verify` passes with 32 tests, 0 failures and 0 errors; the build targets Java 17-compatible bytecode.
+- `mvn clean verify` passes with 33 tests, 0 failures and 0 errors; the build targets Java 17-compatible bytecode.
 - GitHub Actions Java CI passed on `main` for the final commit, running the same Maven verification on pushes and pull requests.
 - The final WAR passed an isolated Tomcat end-to-end check using disposable H2. The latest WAR is also deployed to the persistent local Tomcat; the homepage and recipes API return HTTP 200, and the unwanted image-less recipe has been removed.
 - The regenerated 8-slide PDF has been visually reviewed in the browser; all slides render without visible clipping or overflow.
@@ -45,7 +45,7 @@
 
 ## Review 2 rubric check
 
-- Code Quality & Testing: the latest clean verification passes 32 tests, including CSRF issue/accept/reject, recipe/review authorization and validation, admin role checks and mutation access control, credential migration, transaction rollback, concurrent JDBC flows, and admin dashboard/activity/settings behavior.
+- Code Quality & Testing: the latest clean verification passes 33 tests, including CSRF issue/accept/reject, recipe/review authorization and validation, admin role checks and mutation access control, credential migration, transaction rollback, concurrent JDBC flows, and admin dashboard/activity/settings/password-reset behavior.
 - Teamwork & Collaboration: team identities are present, but individual contribution evidence must come from actual collaborator-authored commits or reviewed pull requests.
 - Innovation / Extra Effort: bilingual discovery, source-attributed recipe imagery, moderated contributions, asynchronous activity logging and repeatable deployment scripts.
 - This is a Java web project; use the web-based Review 2 rubric.
