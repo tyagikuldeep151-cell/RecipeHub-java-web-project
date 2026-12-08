@@ -24,7 +24,7 @@ const languageText = {
     heroEyebrow: 'RECIPES FROM AROUND THE WORLD',
     heroTitle: 'A world of flavour<br><em>at your table.</em>',
     heroCopy: 'Explore recipes, family favourites, and stories shared by cooks around the world.',
-    searchPlaceholder: 'Search recipes, ingredients, cuisines...', surprise: 'Surprise me with a dish',
+    searchPlaceholder: 'Search recipes, ingredients, cuisines...', clearSearch: 'Clear search', surprise: 'Surprise me with a dish',
     photoCredit: 'Photo: Wikimedia Commons', photoUnavailable: 'Dish photo not available yet',
     mainNavigation: 'Main navigation', toggleNavigation: 'Toggle navigation',
     openAccount: 'Open account', notificationLabel: 'Notifications',
@@ -61,7 +61,8 @@ const languageText = {
     homeGuideShareTitle: 'Share what makes it special',
     homeGuideShareCopy: 'Add your recipe and the little details that make it yours.',
     homeGuideShareAction: 'Share your recipe →',
-    recipes: 'recipes', savedEmpty: 'No saved recipes yet. Tap the heart on a recipe to save it.',
+    recipes: 'recipes', recipeResultsSummary: 'Showing {count} recipes',
+    savedEmpty: 'No saved recipes yet. Tap the heart on a recipe to save it.',
     noResults: 'No recipes found. Try another search or category.',
     viewRecipe: 'View recipe & reviews →', loading: 'Loading recipes…',
     loadError: 'Could not load recipes.', tryAgain: 'Try again', detail: 'Recipe details',
@@ -112,7 +113,7 @@ const languageText = {
     heroEyebrow: 'दुनिया भर की रेसिपी',
     heroTitle: 'दुनिया भर के स्वाद<br><em>आपकी थाली में।</em>',
     heroCopy: 'दुनिया भर के पसंदीदा व्यंजन, पारिवारिक रेसिपी और रसोइयों की कहानियाँ खोजें।',
-    searchPlaceholder: 'व्यंजन, सामग्री या भोजन शैली खोजें...', surprise: 'आज का खास व्यंजन सुझाएँ',
+    searchPlaceholder: 'व्यंजन, सामग्री या भोजन शैली खोजें...', clearSearch: 'खोज साफ़ करें', surprise: 'आज का खास व्यंजन सुझाएँ',
     photoCredit: 'तस्वीर: विकिमीडिया कॉमन्स', photoUnavailable: 'इस व्यंजन की तस्वीर अभी उपलब्ध नहीं है',
     mainNavigation: 'मुख्य नेविगेशन', toggleNavigation: 'मेनू खोलें या बंद करें',
     openAccount: 'खाता खोलें', notificationLabel: 'सूचनाएँ',
@@ -149,7 +150,8 @@ const languageText = {
     homeGuideShareTitle: 'अपनी खासियत साझा करें',
     homeGuideShareCopy: 'अपनी रेसिपी और उसे खास बनाने वाली छोटी बातें जोड़ें।',
     homeGuideShareAction: 'अपनी रेसिपी साझा करें →',
-    recipes: 'व्यंजन', savedEmpty: 'अभी कोई व्यंजन सहेजा नहीं है। सहेजने के लिए दिल का निशान दबाएँ।',
+    recipes: 'व्यंजन', recipeResultsSummary: 'कुल {count} व्यंजन दिखाए जा रहे हैं',
+    savedEmpty: 'अभी कोई व्यंजन सहेजा नहीं है। सहेजने के लिए दिल का निशान दबाएँ।',
     noResults: 'कोई व्यंजन नहीं मिला। दूसरी खोज या श्रेणी आज़माएँ।',
     viewRecipe: 'रेसिपी और समीक्षाएँ देखें →', loading: 'व्यंजन लोड हो रहे हैं…',
     loadError: 'व्यंजन लोड नहीं हो सके।', tryAgain: 'फिर कोशिश करें', detail: 'रेसिपी विवरण',
@@ -810,6 +812,8 @@ function renderMyRecipesTable() {
 function render() {
   const saved = new Set(savedRecipes());
   const items = visibleRecipes();
+  document.querySelector('#recipe-results-summary').textContent =
+    t('recipeResultsSummary').replace('{count}', String(items.length));
   grid.innerHTML = items.map(recipe => {
     const image = /^https?:\/\//i.test(recipe.imageUrl || '') ? escapeHtml(recipe.imageUrl) : '';
     const imageSource = /^https:\/\/commons\.wikimedia\.org\//i.test(recipe.imageSource || '')
@@ -963,6 +967,7 @@ async function setView(nextView) {
   diet = 'all';
   query = '';
   document.querySelector('#search').value = '';
+  document.querySelector('#clear-search').hidden = true;
   document.querySelector('#region-filter').value = 'all';
   document.querySelector('#diet-filter').value = 'all';
   document.querySelectorAll('nav [data-view]').forEach(link => link.classList.toggle('active', link.dataset.view === view));
@@ -1117,12 +1122,19 @@ document.querySelector('#diet-filter').addEventListener('change', event => {
 
 document.querySelector('#search').addEventListener('input', event => {
   query = event.target.value.trim();
+  document.querySelector('#clear-search').hidden = event.target.value.length === 0;
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => {
     if (view === 'mine' && !user) return;
     if (view === 'discover') loadRecipes();
     else render();
   }, 250);
+});
+document.querySelector('#clear-search').addEventListener('click', () => {
+  const searchInput = document.querySelector('#search');
+  searchInput.value = '';
+  searchInput.focus();
+  searchInput.dispatchEvent(new Event('input', { bubbles: true }));
 });
 
 document.querySelector('#my-recipes-search').addEventListener('input', event => {
