@@ -1,8 +1,18 @@
 package com.recipehub.dao;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.recipehub.model.Role;
 import com.recipehub.model.User;
+import com.recipehub.servlet.AdminServlet;
 import com.recipehub.service.PasswordHasher;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import java.io.BufferedReader;
+import java.io.PrintWriter;
+import java.io.StringReader;
+import java.io.StringWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -21,6 +31,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 class DatabaseIntegrationTest {
   static {
@@ -225,6 +238,63 @@ class DatabaseIntegrationTest {
   }
 
   @Test
+  void administratorCanLoadActivityFeedAndUpdateRegistrationSettings() throws Exception {
+    User admin = users.create("Dashboard Test Admin",
+      "dashboard-admin-" + UUID.randomUUID() + "@example.test", "test-password-long", Role.ADMIN);
+    String originalSetting;
+    try (Connection connection = DatabaseConnection.open();
+         PreparedStatement statement = connection.prepareStatement(
+           "SELECT setting_value FROM app_settings WHERE setting_key='registration_enabled'");
+         ResultSet result = statement.executeQuery()) {
+      result.next();
+      originalSetting = result.getString(1);
+    }
+
+    try {
+      boolean registrationEnabled = !Boolean.parseBoolean(originalSetting);
+      HttpServletRequest patchRequest = adminRequest(admin, "PATCH", "/settings",
+        "{\"registrationEnabled\":" + registrationEnabled + "}");
+      HttpServletResponse patchResponse = mock(HttpServletResponse.class);
+
+      new AdminServlet().service(patchRequest, patchResponse);
+
+      verify(patchResponse).setStatus(HttpServletResponse.SC_NO_CONTENT);
+      try (Connection connection = DatabaseConnection.open();
+           PreparedStatement statement = connection.prepareStatement(
+             "SELECT setting_value FROM app_settings WHERE setting_key='registration_enabled'");
+           ResultSet result = statement.executeQuery()) {
+        result.next();
+        assertEquals(Boolean.toString(registrationEnabled), result.getString(1));
+      }
+
+      StringWriter responseBody = new StringWriter();
+      HttpServletResponse dashboardResponse = mock(HttpServletResponse.class);
+      when(dashboardResponse.getWriter()).thenReturn(new PrintWriter(responseBody));
+      new AdminServlet().service(adminRequest(admin, "GET", null, null), dashboardResponse);
+
+      JsonNode dashboard = new ObjectMapper().readTree(responseBody.toString());
+      assertEquals(Boolean.toString(registrationEnabled),
+        dashboard.path("settings").path("registration_enabled").asText());
+      assertTrue(dashboard.path("activity").findValuesAsText("action").stream()
+        .anyMatch(action -> action.equals(
+          "Set new account registration " + (registrationEnabled ? "enabled" : "disabled"))));
+      assertTrue(dashboard.path("users").findValuesAsText("email").contains(admin.email()));
+    } finally {
+      try (Connection connection = DatabaseConnection.open();
+           PreparedStatement setting = connection.prepareStatement(
+             "UPDATE app_settings SET setting_value=? WHERE setting_key='registration_enabled'");
+           PreparedStatement activity = connection.prepareStatement(
+             "DELETE FROM activity_log WHERE actor_id=?")) {
+        setting.setString(1, originalSetting);
+        setting.executeUpdate();
+        activity.setLong(1, admin.id());
+        activity.executeUpdate();
+      }
+      users.delete(admin.id());
+    }
+  }
+
+  @Test
   void accountDeletionRollsBackEarlierDeletesWhenForeignKeyBlocksCommit() throws Exception {
     var user = users.create("Rollback Cook", "rollback-" + UUID.randomUUID() + "@example.test",
       "test-password-long", Role.USER);
@@ -296,5 +366,20 @@ class DatabaseIntegrationTest {
         return result.getLong(1);
       }
     }
+  }
+
+  private static HttpServletRequest adminRequest(User admin, String method, String path, String body)
+      throws Exception {
+    HttpSession session = mock(HttpSession.class);
+    when(session.getAttribute("userId")).thenReturn(admin.id());
+    when(session.getAttribute("role")).thenReturn("ADMIN");
+    HttpServletRequest request = mock(HttpServletRequest.class);
+    when(request.getMethod()).thenReturn(method);
+    when(request.getPathInfo()).thenReturn(path);
+    when(request.getSession(false)).thenReturn(session);
+    if (body != null) {
+      when(request.getReader()).thenReturn(new BufferedReader(new StringReader(body)));
+    }
+    return request;
   }
 }

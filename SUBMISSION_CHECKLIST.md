@@ -14,6 +14,9 @@
 - [x] HikariCP JDBC pooling with environment-based H2 credentials and pool sizing.
 - [x] Servlet authorization, CSRF, credential migration, transaction rollback and concurrent registration tests.
 - [x] Architecture and ER documentation.
+- [x] GitHub Actions Maven verification workflow for pushes and pull requests.
+- [x] Large frontend translation logic and database bootstrap/catalog responsibilities separated into focused source files.
+- [x] Generated Tomcat snapshot, local database, compiled classes, logs, Python cache and rendered slide images removed from tracked `work/`; presentation generator retained under `scripts/`.
 - [x] Regenerate the final presentation PDF from the updated presentation content so the new concurrency feature appears in the submitted deck.
 - [x] Team Insidious details recorded in the README and final presentation.
 - [x] Build completed successfully on JDK 21.0.12 with Maven compiler release 17.
@@ -26,20 +29,23 @@
 3. Confirm all final-review changes are committed and pushed to the public repository; local H2 databases, backups and secrets must remain excluded.
 4. The exact public GitHub URL is included in the README and regenerated presentation.
 5. To evidence Teamwork & Collaboration, have each collaborator complete and submit a real, scoped change from their own GitHub account; review and merge the PRs, then add a truthful contribution summary.
-6. The final WAR passed an isolated Tomcat end-to-end check using temporary H2: user registration, recipe submission/history, admin sign-in/moderation/dashboard, and review submission/listing. Before portal submission, verify the asynchronous admin activity feed and full account/settings workflow on the persistent deployment.
+6. The final WAR passed an isolated Tomcat end-to-end check using temporary H2: user registration, recipe submission/history, admin sign-in/moderation/dashboard, and review submission/listing. Admin dashboard/activity/settings behavior is also covered by an authenticated servlet integration test against isolated H2. Before portal submission, sign in to the persistent deployment and confirm its own activity feed and account/settings workflow; the admin password is intentionally not stored in this repository.
 7. Submit the regenerated presentation PDF and public repository URL through the student portal.
 
 ## Verification status in this workspace
 
 - `pom.xml` is configured with `<maven.compiler.release>17</maven.compiler.release>`.
-- `mvn clean verify` passes with 31 tests, 0 failures and 0 errors; the build targets Java 17-compatible bytecode.
+- `mvn clean verify` passes with 32 tests, 0 failures and 0 errors; the build targets Java 17-compatible bytecode.
+- GitHub Actions is configured to run the same Maven verification on pushes and pull requests.
 - The final WAR passed an isolated Tomcat end-to-end check using disposable H2. The latest WAR is also deployed to the persistent local Tomcat; the homepage and recipes API return HTTP 200, and the unwanted image-less recipe has been removed.
 - The regenerated 8-slide PDF has been visually reviewed in the browser; all slides render without visible clipping or overflow.
 - The deployment-path failure found during this audit is fixed: `DatabaseConnection` accepts `-Drecipehub.db`, and the launcher uses a project-local Tomcat base plus `data\recipehub`.
+- The existing persistent localhost deployment returns HTTP 200 for the homepage and recipes API; an unauthenticated admin API request correctly returns HTTP 403. The authenticated dashboard/settings flow was exercised by the integration test using a disposable in-memory database, not the persistent admin account.
+- Browser smoke testing after redeployment rendered all 86 recipes, switched between English and Hindi, and reported no JavaScript page errors.
 
 ## Review 2 rubric check
 
-- Code Quality & Testing: the latest clean verification passes 31 tests, including CSRF issue/accept/reject, recipe/review authorization and validation, admin role checks and mutation access control, credential migration, transaction rollback and concurrent JDBC flows.
+- Code Quality & Testing: the latest clean verification passes 32 tests, including CSRF issue/accept/reject, recipe/review authorization and validation, admin role checks and mutation access control, credential migration, transaction rollback, concurrent JDBC flows, and admin dashboard/activity/settings behavior.
 - Teamwork & Collaboration: team identities are present, but individual contribution evidence must come from actual collaborator-authored commits or reviewed pull requests.
 - Innovation / Extra Effort: bilingual discovery, source-attributed recipe imagery, moderated contributions, asynchronous activity logging and repeatable deployment scripts.
 - This is a Java web project; use the web-based Review 2 rubric.
