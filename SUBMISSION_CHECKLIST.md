@@ -49,3 +49,13 @@
 - Teamwork & Collaboration: team identities are present, but individual contribution evidence must come from actual collaborator-authored commits or reviewed pull requests.
 - Innovation / Extra Effort: bilingual discovery, source-attributed recipe imagery, moderated contributions, asynchronous activity logging and repeatable deployment scripts.
 - This is a Java web project; use the web-based Review 2 rubric.
+
+
+## Final GitHub verification
+
+- Verified against `main` at commit `380caf6c298006c11d43bd7618d237e199dfc572` on 2026-12-10.
+- GitHub Actions **Java CI run #7** completed successfully for that commit.
+- The submission root contains source, tests, documentation, deployment scripts, the final presentation PDF, `.github/workflows/ci.yml`, `.gitignore`, `pom.xml`, `README.md`, and this checklist; generated workspaces, databases, compiled output, logs, backups, and secrets are excluded.
+- Vartika Singh's commit remains reachable from `main`; the three contributor branches and `main` are present, with no `kuldeep-tyagi` branch.
+- The latest `main` commit has no Copilot co-author trailer.
+- Manual portal step remaining: upload the public repository URL and final presentation PDF, then perform the final persistent-deployment sign-in check using a private administrator secret.
