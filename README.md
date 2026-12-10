@@ -147,6 +147,13 @@ Review each script's help and parameters before use. HTTPS scripts do not create
 
 The submitted presentation is [available as a PDF](outputs/RecipeHub_Project_Presentation_Final.pdf). Its source generator is `scripts/create_presentation.py`; regenerating it requires Python 3, ReportLab, the included presentation assets, and the Windows fonts referenced by the script.
 
+## Review 1 rubric evidence
+
+- **Problem Understanding & Solution Design (8):** the README documents the problem, role journeys, responsive UI/UX, navigation and clear user/admin workflows.
+- **Core Java Concepts (10):** layered model/DAO/service/servlet code uses exceptions, enums, records, collections/generics, prepared SQL and bounded multithreading for audit logging.
+- **Database Integration (JDBC) (8):** HikariCP, prepared JDBC statements, H2 schema initialization, foreign keys, constraints, migration and aggregate queries cover database integration.
+- **Servlets & Web Integration (7):** Jakarta Servlets provide JSON HTTP endpoints, browser `fetch()` integration, sessions, CSRF protection and role-authorized mutations.
+
 ## Review 2 and collaboration evidence
 
 This Java web project aligns with the web-based rubric:

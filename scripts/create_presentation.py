@@ -139,17 +139,17 @@ box(c, 510, 150, 300, 127, PALE); fit_text(c, 535, 237, 'REVIEWS', 16, BERRY, 'H
 box(c, 845, 150, 300, 127, NAVY); fit_text(c, 870, 237, 'ACTIVITY LOG', 16, AMBER, 'Helvetica-Bold', maxw=250); fit_text(c, 870, 195, 'Asynchronous audit trail', 17, white, 'Helvetica', maxw=250)
 txt(c, 510, 95, 'Prepared SQL · foreign keys · PBKDF2-HMAC-SHA256 · recipe approval status', 15, MUTED, 'Helvetica', maxw=640); c.showPage()
 
-# 7. Review 2 rubric evidence
-base(c, 7); heading(c, '06  /  REVIEW 2', 'Three criteria, concrete evidence', 'Java web rubric: Code Quality & Testing (10) · Teamwork & Collaboration (5) · Innovation / Extra Effort (2).')
-stats = [('33', 'AUTOMATED TESTS'), ('0', 'FAILURES / ERRORS'), ('403', 'MISSING-CSRF CHECK')]
+# 7. Review 1 and Review 2 rubric evidence
+base(c, 7); heading(c, '06  /  ACADEMIC REVIEWS', 'Both reviews have concrete evidence', 'Review 1: solution, Java, JDBC and servlets · Review 2: quality, teamwork and innovation.')
+stats = [('33', 'AUTOMATED TESTS'), ('0', 'FAILURES / ERRORS'), ('4', 'TEAM CONTRIBUTORS')]
 for i, (value, label) in enumerate(stats):
     x = 75 + i * 385; box(c, x, 435, 345, 72, PALE if i != 1 else NAVY)
     txt(c, x + 20, 460, value, 23, BERRY if i != 1 else AMBER, 'Helvetica-Bold')
     fit_text(c, x + 78, 463, label, 13, NAVY if i != 1 else white, 'Helvetica-Bold', maxw=245, min_size=10)
 evidence = [
-    ('CODE QUALITY & TESTING · 10 MARKS', '33 tests cover servlet roles, CSRF, validation, credential migration, admin settings and password resets, approved reviews, rollback and JDBC concurrency.'),
-    ('TEAMWORK & COLLABORATION · 5 MARKS', 'Four teammates are named. Show each person’s real GitHub commits or reviewed pull requests as contribution evidence.'),
-    ('INNOVATION / EXTRA EFFORT · 2 MARKS', 'English/Hindi discovery, source-attributed recipe images, moderated publishing, async audit logging and deployment scripts.'),
+    ('REVIEW 1 · 8 + 10 + 8 + 7 MARKS', 'Problem understanding and role workflows · Core Java records, generics, exceptions and concurrency · HikariCP/JDBC/H2 · Jakarta Servlet/web integration.'),
+    ('REVIEW 2 · CODE QUALITY & TESTING · 10 MARKS', '33 tests cover servlet roles, CSRF, validation, credential migration, admin settings and password resets, approved reviews, rollback and JDBC concurrency.'),
+    ('REVIEW 2 · TEAMWORK · 5 + INNOVATION · 2', 'Four teammate accounts have merged, reviewed pull-request evidence. English/Hindi discovery, source-attributed imagery, moderation, async audit logging and repeatable deployment scripts add innovation.'),
 ]
 for i, (head, body) in enumerate(evidence):
     y = 325 - i * 105

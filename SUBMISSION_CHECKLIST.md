@@ -43,6 +43,13 @@
 - The existing persistent localhost deployment returns HTTP 200 for the homepage and recipes API; an unauthenticated admin API request correctly returns HTTP 403. The authenticated dashboard/settings flow was exercised by the integration test using a disposable in-memory database, not the persistent admin account.
 - Browser smoke testing after redeployment rendered all 86 recipes, switched between English and Hindi, and reported no JavaScript page errors.
 
+## Review 1 rubric check
+
+- Problem Understanding & Solution Design: user discovery and administrator moderation are documented as role-based workflows.
+- Core Java Concepts: enums, records, collections/generics, exceptions, try-with-resources and bounded `ExecutorService` concurrency are implemented.
+- Database Integration (JDBC): HikariCP and H2 provide connection pooling, prepared statements, constraints, migration and aggregate queries.
+- Servlets & Web Integration: Jakarta Servlet 6 endpoints, JSON responses, CSRF enforcement and responsive browser integration are implemented and documented.
+
 ## Review 2 rubric check
 
 - Code Quality & Testing: the latest clean verification passes 33 tests, including CSRF issue/accept/reject, recipe/review authorization and validation, admin role checks and mutation access control, credential migration, transaction rollback, concurrent JDBC flows, and admin dashboard/activity/settings/password-reset behavior.
