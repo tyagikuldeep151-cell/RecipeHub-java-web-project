@@ -60,9 +60,10 @@
 
 ## Final GitHub verification
 
-- Code and submission contents were verified against `main` at commit `380caf6c298006c11d43bd7618d237e199dfc572` on 2026-12-10.
-- GitHub Actions **Java CI run #7** completed successfully for that code commit; documentation-only checklist commit `3383c8e160a108a9422c9bfe77710ae9c7d934ec` triggered CI run #8, which is currently in progress.
+- Code and submission contents were verified against `main` at commit `83e037b9fd878c628d7eefcc1afc7538abae8307` on 2026-12-10.
+- GitHub Actions runs the 33-test Maven verification for pushes and pull requests.
 - The submission root contains source, tests, documentation, deployment scripts, the final presentation PDF, `.github/workflows/ci.yml`, `.gitignore`, `pom.xml`, `README.md`, and this checklist; generated workspaces, databases, compiled output, logs, backups, and secrets are excluded.
 - Vartika Singh's commit remains reachable from `main`; the three contributor branches and `main` are present, with no `kuldeep-tyagi` branch.
 - The latest `main` code commit has no Copilot co-author trailer.
+- Copilot has been removed as an assignee and requested reviewer from all repository pull requests.
 - Manual portal step remaining: upload the public repository URL and final presentation PDF, then perform the final persistent-deployment sign-in check using a private administrator secret.
